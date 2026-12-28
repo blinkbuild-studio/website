@@ -51,7 +51,6 @@ public/
 
 Search the codebase for `TODO` / `YOUR_` to find every placeholder. In particular, in `src/data/site.ts`:
 
-- `whatsappNumber` — real WhatsApp number in international format (e.g. `9198XXXXXXXX`), used by the floating WhatsApp button and the contact page.
 - `email` — real business email. The contact form submits directly to this address via [FormSubmit](https://formsubmit.co) (no account or API key needed — it just relays to this address). **The first submission ever sent will trigger a one-time "confirm your email" message from FormSubmit to this inbox; until that link is clicked, submissions won't be delivered.**
 - Social links beyond Instagram, if/when available.
 

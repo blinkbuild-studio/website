@@ -198,7 +198,7 @@ export function ContactForm() {
       {status === 'error' && (
         <p className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <AlertTriangle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-          Something went wrong sending your inquiry. Please try again, or reach us directly via WhatsApp or Instagram.
+          Something went wrong sending your inquiry. Please try again, or email us directly at {site.email}.
         </p>
       )}
 

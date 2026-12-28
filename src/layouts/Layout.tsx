@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
-import { FloatingWhatsApp } from './FloatingWhatsApp'
+import { FloatingContact } from './FloatingContact'
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -9,7 +9,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <Header />
       <main className="flex-1 pt-18">{children}</main>
       <Footer />
-      <FloatingWhatsApp />
+      <FloatingContact />
     </div>
   )
 }

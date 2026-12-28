@@ -40,7 +40,6 @@ function orgSchema() {
       addressRegion: site.location.state,
       addressCountry: site.location.country,
     },
-    telephone: site.phone,
     email: site.email,
     sameAs: [site.social.instagram],
   }

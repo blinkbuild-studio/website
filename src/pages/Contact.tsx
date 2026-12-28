@@ -1,9 +1,9 @@
-import { Mail, MessageCircle, Phone, MapPin } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd } from '../seo/Seo'
 import { Container, SectionHeading } from '../components/ui'
 import { ContactForm } from './ContactForm'
 import { InstagramIcon } from '../components/InstagramIcon'
-import { site, whatsappHref } from '../data/site'
+import { site } from '../data/site'
 
 export default function Contact() {
   return (
@@ -25,8 +25,6 @@ export default function Contact() {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
             <div className="space-y-4">
-              <ContactInfoCard icon={Phone} label="Phone" value={site.phone} href={site.phoneHref} />
-              <ContactInfoCard icon={MessageCircle} label="WhatsApp" value={site.phone} href={whatsappHref()} />
               <ContactInfoCard icon={Mail} label="Email" value={site.email} href={`mailto:${site.email}`} />
               <ContactInfoCard icon={InstagramIcon} label="Instagram" value={site.instagramHandle} href={site.social.instagram} />
               <ContactInfoCard icon={MapPin} label="Location" value={`${site.location.city}, ${site.location.state}, ${site.location.country}`} />

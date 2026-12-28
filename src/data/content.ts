@@ -68,7 +68,7 @@ export const homeFaqs = [
   { q: 'Can you work with international clients?', a: 'Yes, while I’m based in Jaipur, I work with businesses across India and with international clients remotely.' },
   { q: 'How does the development process work?', a: 'Every project follows the same structure: discovery, strategy, design, development, testing and launch, then ongoing support — so you always know what stage you’re at.' },
   { q: 'Can I request customized software?', a: 'Yes, custom software built specifically around your workflow is one of my primary services.' },
-  { q: 'How can I discuss my project?', a: 'You can reach out through my contact form, WhatsApp, or email — whichever is easiest for you — and I’ll schedule a conversation about your goals.' },
+  { q: 'How can I discuss my project?', a: 'You can reach out through my contact form, email, or Instagram — whichever is easiest for you — and I’ll schedule a conversation about your goals.' },
 ]
 
 // Real portfolio project data now lives in src/data/projects.ts.

@@ -1,9 +1,9 @@
-import { Mail, Phone, MessageCircle } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Container } from '../components/ui'
 import { InstagramIcon } from '../components/InstagramIcon'
 import { Logo } from '../components/Logo'
-import { site, footerLinks, whatsappHref } from '../data/site'
+import { site, footerLinks } from '../data/site'
 import { services } from '../data/services'
 import { cn } from '../lib/cn'
 
@@ -32,17 +32,6 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5">
               <li>
                 <a
-                  href={site.phoneHref}
-                  className={cn(
-                    'flex items-center gap-2 text-sm hover:text-blue-600',
-                    isHome ? 'text-[var(--color-muted-dark)] hover:text-[var(--color-cyan-dark)]' : 'text-[var(--color-muted)]'
-                  )}
-                >
-                  <Phone className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {site.phone}
-                </a>
-              </li>
-              <li>
-                <a
                   href={`mailto:${site.email}`}
                   className={cn(
                     'flex items-center gap-2 text-sm hover:text-blue-600',
@@ -55,20 +44,6 @@ export function Footer() {
             </ul>
 
             <div className="mt-5 flex items-center gap-3">
-              <a
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat with blinkbuild.studio on WhatsApp"
-                className={cn(
-                  'flex h-10 w-10 items-center justify-center rounded-full',
-                  isHome
-                    ? 'border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] text-[var(--color-muted-dark)] hover:border-[var(--color-blue-dark)] hover:text-[var(--color-cyan-dark)]'
-                    : 'glass-border bg-white text-slate-700 hover:border-blue-300 hover:text-blue-600'
-                )}
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              </a>
               <a
                 href={site.social.instagram}
                 target="_blank"
