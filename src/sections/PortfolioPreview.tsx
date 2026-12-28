@@ -2,29 +2,32 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { Container, SectionHeading } from '../components/ui'
 import { projects, type Project } from '../data/projects'
-import { demoObjects } from '../data/demoObjects'
+import { demoPicture } from '../data/demoObjects'
+import { cn } from '../lib/cn'
 import { assetUrl } from '../utils/assetUrl'
 
 const order = [
   'ecommerce-store', 'restaurant-website', 'healthcare-website', 'crm-saas', 'learning-platform',
-  'hotel-resort-website', 'salon-booking-platform', 'invoice-billing-saas', 'inventory-order-portal',
+  'hotel-resort-website', 'salon-booking-platform', 'invoice-billing-saas', 'inventory-order-portal', 'medical-store',
 ]
 
-function DemoTile({ project }: { project: Project }) {
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen']
+
+function DemoTile({ project, wide }: { project: Project; wide?: boolean }) {
   return (
     <a
       href={project.liveUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col rounded-[28px] bg-[var(--color-card-dark)] p-5 transition-shadow duration-300 hover:shadow-[0_24px_60px_-24px_rgba(18,75,214,0.45)]"
+      className={cn('group flex flex-col rounded-[28px] bg-[var(--color-card-dark)] p-5 transition-shadow duration-300 hover:shadow-[0_24px_60px_-24px_rgba(18,75,214,0.45)]', wide && 'lg:col-span-3 lg:grid lg:grid-cols-[1fr_1.4fr] lg:content-center lg:gap-x-10 lg:p-8')}
     >
       <img
-        src={assetUrl(`images/3d/${demoObjects[project.slug]}.webp`)}
+        src={assetUrl(demoPicture(project))}
         alt=""
         width={800}
         height={720}
         loading="lazy"
-        className="aspect-[8/7] w-full object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04]"
+        className="aspect-[8/7] w-full rounded-xl object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] lg:row-span-2"
       />
       <span className="mt-3 flex items-center justify-between gap-3 px-1">
         <span className="font-[family-name:var(--font-heading)] text-lg font-bold text-[var(--color-ink-dark)]">{project.industry}</span>
@@ -37,15 +40,17 @@ function DemoTile({ project }: { project: Project }) {
 
 export function PortfolioPreview() {
   const lead = projects.find((p) => p.slug === 'real-estate-platform')
-  const rest = order.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p))
+  const listed = order.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p))
+  // A demo added to the data later shows up here by itself, first in the grid.
+  const rest = [...projects.filter((p) => p !== lead && !listed.includes(p)), ...listed]
 
   return (
     <section id="work" className="scroll-mt-18 bg-[var(--color-bg-secondary-dark)] py-20 sm:py-28">
       <Container>
         <SectionHeading
           dark
-          title="Ten live demos. Open one and use it."
-          description="Each is a working concept we built to show what your business could have. Book a room, fill a cart or walk through a building."
+          title={`${words[projects.length] ?? projects.length} live demos. Open one and use it.`}
+          description="Each is a working concept we built to show what your business could have."
         />
 
         {lead && (
@@ -77,13 +82,13 @@ export function PortfolioPreview() {
         )}
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((p) => (
-            <DemoTile key={p.slug} project={p} />
+          {rest.map((p, i) => (
+            <DemoTile key={p.slug} project={p} wide={i === 0 && rest.length % 3 === 1} />
           ))}
         </div>
 
         <Link to="/portfolio/" className="mt-10 inline-block font-semibold text-[var(--color-blue-dark)] underline decoration-2 underline-offset-4 hover:text-[var(--color-cyan-dark)]">
-          See how each demo was planned
+          Run any demo on this site, on a computer or phone screen
         </Link>
       </Container>
     </section>

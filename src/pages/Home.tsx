@@ -21,8 +21,8 @@ export default function Home() {
       />
       <Hero />
       <PortfolioPreview />
-      <ServicesSection />
       <IndustriesSection />
+      <ServicesSection />
       <WhyChooseUs />
       <Process />
       <JaipurSection />

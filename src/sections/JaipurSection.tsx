@@ -1,38 +1,25 @@
-import { MapPin } from 'lucide-react'
-import { Container, SectionHeading, Button } from '../components/ui'
-import { jaipurServices } from '../data/content'
 import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import { Container } from '../components/ui'
+import { jaipurServices } from '../data/content'
 
 export function JaipurSection() {
   return (
-    <section className="bg-[var(--color-bg-secondary-dark)] py-20 sm:py-28">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <SectionHeading
-              dark
-              eyebrow="Based in Jaipur"
-              title="Helping Jaipur businesses grow digitally."
-              description="From local startups and retailers to restaurants, hotels, real estate businesses, educational institutions and growing companies, we help Jaipur businesses build a stronger digital presence &mdash; while also working with clients across India and internationally."
-            />
-            <Button dark to="/contact/" variant="primary">
-              Grow Your Business With Us
-            </Button>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {jaipurServices.map((item) => (
-              <Link
-                key={item.title}
-                to={item.href}
-                className="flex items-start gap-3 rounded-xl border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] p-5 transition-colors hover:border-[var(--color-blue-dark)]"
-              >
-                <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-[var(--color-cyan-dark)]" aria-hidden="true" />
-                <span className="text-sm font-medium text-[var(--color-ink-dark)]">{item.title}</span>
-              </Link>
-            ))}
-          </div>
+    <section className="bg-tint-violet py-20 sm:py-28">
+      <Container className="grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 className="display text-4xl text-ink sm:text-[3.4rem]">Based in Jaipur, working anywhere</h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">We can meet in person in Jaipur, or work fully online with you across India and abroad.</p>
         </div>
+        <ul>
+          {jaipurServices.map((item) => (
+            <li key={item.title} className="border-t border-[#cfc0ea] last:border-b">
+              <Link to={item.href} className="group flex items-center justify-between gap-4 py-5 text-lg font-bold text-ink hover:text-violet">
+                {item.title} <ArrowRight className="h-5 w-5 text-violet transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   )

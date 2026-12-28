@@ -124,11 +124,13 @@ export function SectionHeading({
   description,
   align = 'left',
   dark = false,
+  as: Tag = 'h2',
 }: {
   eyebrow?: string
   title: string
   description?: string
-  light?: boolean
+  /** Use h1 when this heading names the page. */
+  as?: 'h1' | 'h2'
   align?: 'left' | 'center'
   dark?: boolean
 }) {
@@ -136,7 +138,7 @@ export function SectionHeading({
     return (
       <div className={`${align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-12`}>
         {eyebrow && <Eyebrow dark>{eyebrow}</Eyebrow>}
-        <h2 className="text-3xl sm:text-[2.75rem] sm:leading-[1.1] font-extrabold tracking-[-0.03em] text-[var(--color-ink-dark)]">{title}</h2>
+        <Tag className="text-3xl sm:text-[2.75rem] sm:leading-[1.1] font-extrabold tracking-[-0.03em] text-[var(--color-ink-dark)]">{title}</Tag>
         {description && (
           <p className="mt-4 text-base sm:text-lg text-[var(--color-muted-dark)]">{description}</p>
         )}
@@ -146,7 +148,7 @@ export function SectionHeading({
   return (
     <div className={`${align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-12`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl sm:text-[2.75rem] sm:leading-[1.1] font-extrabold tracking-[-0.03em] text-slate-900">{title}</h2>
+      <Tag className="text-3xl sm:text-[2.75rem] sm:leading-[1.1] font-extrabold tracking-[-0.03em] text-slate-900">{title}</Tag>
       {description && (
         <p className="mt-4 text-base sm:text-lg text-[var(--color-muted)]">{description}</p>
       )}

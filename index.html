@@ -21,7 +21,8 @@
       Router ever sees it. See https://github.com/rafgraph/spa-github-pages
     -->
     <script type="text/javascript">
-      (function (l) {
+      document.documentElement.className = 'js'
+      ;(function (l) {
         if (l.search[1] === '/') {
           var decoded = l.search
             .slice(1)

@@ -1,17 +1,20 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Container, SectionHeading } from '../components/ui'
+import { Container } from '../components/ui'
 import { softwareServices, marketingServices, type Service } from '../data/services'
+import { assetUrl } from '../utils/assetUrl'
+import { cn } from '../lib/cn'
 
-function ServiceList({ title, services }: { title: string; services: Service[] }) {
+function ServiceList({ title, services, active, onActive }: { title: string; services: Service[]; active: string; onActive: (s: Service) => void }) {
   return (
     <div>
-      <h3 className="text-2xl font-extrabold tracking-tight text-[var(--color-ink-dark)]">{title}</h3>
-      <ul className="mt-6 border-t border-[var(--color-border-dark)]">
+      <h3 className="text-lg font-bold text-violet">{title}</h3>
+      <ul className="mt-2">
         {services.map((s) => (
-          <li key={s.slug} className="border-b border-[var(--color-border-dark)]">
-            <Link to={`/${s.slug}/`} className="group block py-5">
-              <span className="text-lg font-bold text-[var(--color-ink-dark)] transition-colors group-hover:text-[var(--color-blue-dark)]">{s.title}</span>
-              <span className="mt-1 block max-w-[56ch] text-[15px] leading-relaxed text-[var(--color-muted-dark)]">{s.shortDescription}</span>
+          <li key={s.slug} className="border-b border-line">
+            <Link to={`/${s.slug}/`} onPointerEnter={() => onActive(s)} onFocus={() => onActive(s)} className="group flex items-center gap-4 py-3.5">
+              <img src={assetUrl(`images/3d/${s.object}.webp`)} alt="" width={800} height={720} loading="lazy" className="h-14 w-16 flex-shrink-0 object-contain lg:hidden" />
+              <span className={cn('font-heading text-xl font-bold leading-tight tracking-tight transition-colors lg:text-[1.7rem]', active === s.slug ? 'text-ink lg:text-blue' : 'text-ink group-hover:text-blue')}>{s.title}</span>
             </Link>
           </li>
         ))}
@@ -20,18 +23,24 @@ function ServiceList({ title, services }: { title: string; services: Service[] }
   )
 }
 
+/** A plain list of links. On a computer, the object beside it changes with the line you point at. */
 export function ServicesSection() {
+  const [active, setActive] = useState<Service>(softwareServices[1])
   return (
-    <section id="services" className="bg-[var(--color-bg-dark)] py-20 sm:py-28">
+    <section id="services" className="py-20 sm:py-28">
       <Container>
-        <SectionHeading
-          dark
-          title="Software to run the business. Marketing to grow it."
-          description="Hire us for one piece or for both sides together."
-        />
-        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
-          <ServiceList title="Websites and software" services={softwareServices} />
-          <ServiceList title="Digital marketing" services={marketingServices} />
+        <h2 className="display max-w-4xl text-4xl text-ink sm:text-[3.4rem]">Software to run the business. Marketing to grow it.</h2>
+        <div className="mt-12 grid gap-x-16 lg:grid-cols-[1.1fr_1fr]">
+          <div className="space-y-12">
+            <ServiceList title="Websites and software" services={softwareServices} active={active.slug} onActive={setActive} />
+            <ServiceList title="Digital marketing" services={marketingServices} active={active.slug} onActive={setActive} />
+          </div>
+          <div className="hidden lg:block" aria-hidden="true">
+            <div className="sticky top-28 rounded-[36px] bg-gradient-to-b from-tint to-tint-violet p-8">
+              <img key={active.object} src={assetUrl(`images/3d/${active.object}.webp`)} alt="" width={800} height={720} className="page-enter mx-auto w-full max-w-[460px]" />
+              <p className="mx-auto mt-2 max-w-sm pb-4 text-center text-lg leading-relaxed text-ink">{active.shortDescription}</p>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

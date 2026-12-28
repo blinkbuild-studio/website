@@ -1,40 +1,31 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { cn } from '../lib/cn'
 
 export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const id = useId()
 
   return (
-    <div className="divide-y divide-[var(--color-border-dark)] rounded-2xl border border-[var(--color-border-dark)] bg-[var(--color-card-dark)]">
+    <div className="border-t border-line">
       {items.map((item, i) => {
         const isOpen = openIndex === i
-        const panelId = `faq-panel-${i}`
-        const buttonId = `faq-button-${i}`
         return (
-          <div key={item.q}>
+          <div key={item.q} className="border-b border-line">
             <h3>
               <button
-                id={buttonId}
+                id={`${id}-b${i}`}
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls={panelId}
+                aria-controls={`${id}-p${i}`}
                 onClick={() => setOpenIndex(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[var(--color-ink-dark)] hover:text-[var(--color-cyan-dark)] transition-colors"
+                className="flex min-h-14 w-full items-center justify-between gap-6 py-5 text-left text-lg font-bold leading-snug tracking-tight text-ink transition-colors hover:text-blue"
               >
                 <span>{item.q}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`h-5 w-5 flex-shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[var(--color-cyan-dark)]' : 'text-[var(--color-muted-dark)]'}`}
-                />
+                <ChevronDown aria-hidden="true" className={cn('h-5 w-5 flex-shrink-0 text-blue transition-transform duration-200', isOpen && 'rotate-180')} />
               </button>
             </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="px-6 pb-5 text-sm leading-relaxed text-[var(--color-muted-dark)]"
-            >
+            <div id={`${id}-p${i}`} role="region" aria-labelledby={`${id}-b${i}`} hidden={!isOpen} className="max-w-[65ch] pb-6 text-[17px] leading-relaxed text-muted">
               {item.a}
             </div>
           </div>

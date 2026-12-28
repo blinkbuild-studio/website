@@ -58,26 +58,26 @@ function breadcrumbSchema(items) {
   }
 }
 
-function renderHtml({ title, description, path, ogType = 'website', image = '', jsonLd = [], bodyHtml = '' }) {
+function renderHtml({ title, description, path, ogType = 'website', image = 'images/og/site.jpg', jsonLd = [], bodyHtml = '' }) {
   const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`
   const canonical = `${SITE_URL}${path}`
   const ogImage = image ? `${SITE_URL}/${image.replace(/^\//, '')}` : ''
   const ldTags = jsonLd
-    .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+    .map((obj) => `<script data-pre type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join('\n    ')
 
   const headInject = [
-    `<link rel="canonical" href="${esc(canonical)}" />`,
-    `<meta property="og:type" content="${esc(ogType)}" />`,
-    `<meta property="og:title" content="${esc(fullTitle)}" />`,
-    `<meta property="og:description" content="${esc(description)}" />`,
-    `<meta property="og:url" content="${esc(canonical)}" />`,
-    `<meta property="og:site_name" content="${esc(site.name)}" />`,
-    ogImage ? `<meta property="og:image" content="${esc(ogImage)}" />` : '',
-    `<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />`,
-    `<meta name="twitter:title" content="${esc(fullTitle)}" />`,
-    `<meta name="twitter:description" content="${esc(description)}" />`,
-    ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}" />` : '',
+    `<link data-pre rel="canonical" href="${esc(canonical)}" />`,
+    `<meta data-pre property="og:type" content="${esc(ogType)}" />`,
+    `<meta data-pre property="og:title" content="${esc(fullTitle)}" />`,
+    `<meta data-pre property="og:description" content="${esc(description)}" />`,
+    `<meta data-pre property="og:url" content="${esc(canonical)}" />`,
+    `<meta data-pre property="og:site_name" content="${esc(site.name)}" />`,
+    ogImage ? `<meta data-pre property="og:image" content="${esc(ogImage)}" />` : '',
+    `<meta data-pre name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />`,
+    `<meta data-pre name="twitter:title" content="${esc(fullTitle)}" />`,
+    `<meta data-pre name="twitter:description" content="${esc(description)}" />`,
+    ogImage ? `<meta data-pre name="twitter:image" content="${esc(ogImage)}" />` : '',
     ldTags,
   ]
     .filter(Boolean)
@@ -87,7 +87,7 @@ function renderHtml({ title, description, path, ogType = 'website', image = '', 
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`)
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/,
-      `<meta name="description" content="${esc(description)}" />`,
+      `<meta data-pre name="description" content="${esc(description)}" />`,
     )
     .replace('</head>', `    ${headInject}\n  </head>`)
 
@@ -106,37 +106,57 @@ function writeRoute(routePath, html) {
 
 let count = 0
 
+// 0. Home page. The app shell itself also serves unknown addresses through 404.html, so it keeps the home content.
+writeRoute(
+  '/',
+  renderHtml({
+    title: `${site.name} | Software Development & Digital Marketing in Jaipur`,
+    description:
+      'blinkbuild.studio builds custom software, modern websites and digital products, and runs strategic digital marketing for businesses in Jaipur, across India, and internationally.',
+    path: '/',
+    jsonLd: [orgSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: SITE_URL }],
+    bodyHtml: `<main class="pre"><h1>We build websites people want to explore.</h1><p>3D websites, apps, CRM and business software for growing companies, plus the marketing that brings customers to them.</p><h2>Services</h2><ul>${services.map((x) => `<li><a href="${BASE_PATH}/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul><h2>Demos</h2><ul>${projects.map((x) => `<li><a href="${BASE_PATH}/portfolio/${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></main>`,
+  }),
+)
+count++
+
 // 1. Static core pages
 const staticPages = [
   {
     path: '/about/',
-    title: 'About blinkbuild.studio',
+    title: 'About',
     description: 'Learn about blinkbuild.studio — a Jaipur-based software engineering and digital marketing studio serving businesses across India and globally.',
-    h1: 'About blinkbuild.studio',
+    h1: 'One person for the code and the customers',
   },
   {
     path: '/services/',
-    title: 'Software Development & Digital Marketing Services',
+    title: 'Services',
     description: 'Custom software development, modern websites, web & mobile applications, CRM/ERP automation, SEO, and social media marketing.',
-    h1: 'Software Development & Digital Marketing Services',
+    h1: 'Software that runs the business, marketing that grows it',
   },
   {
     path: '/portfolio/',
-    title: 'Interactive Portfolio & Live Demos',
+    title: 'Demos you can use',
     description: 'Explore live interactive demos across CRM SaaS, e-commerce, healthcare, real estate, hospitality, and e-learning built by blinkbuild.studio.',
-    h1: 'Interactive Portfolio & Live Demos',
+    h1: 'Try before you talk to us',
+  },
+  {
+    path: '/plan/',
+    title: 'Plan your project',
+    description: 'Choose your business and what you need, and get a clear written brief for your website, app or software. A quote follows after we read it.',
+    h1: 'Plan your project',
   },
   {
     path: '/contact/',
-    title: 'Contact blinkbuild.studio',
+    title: 'Contact',
     description: 'Start a conversation with blinkbuild.studio about your custom software, website development, or digital marketing project.',
-    h1: 'Contact blinkbuild.studio',
+    h1: 'Tell us what you want to build',
   },
   {
     path: '/website-development-company-jaipur/',
     title: 'Website Development Company in Jaipur',
     description: 'Modern, fast, SEO-ready websites and custom web applications built in Jaipur, Rajasthan for local, national, and global businesses.',
-    h1: 'Website Development Company in Jaipur',
+    h1: 'Website development and digital marketing in Jaipur',
   },
   {
     path: '/privacy-policy/',
@@ -158,7 +178,7 @@ for (const page of staticPages) {
     description: page.description,
     path: page.path,
     jsonLd: [orgSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }])],
-    bodyHtml: `<main><h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p></main>`,
+    bodyHtml: `<main class="pre"><h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p></main>`,
   })
   writeRoute(page.path, html)
   count++
@@ -176,11 +196,11 @@ const blogListItems = sortedPosts
 writeRoute(
   '/blog/',
   renderHtml({
-    title: 'Blog & Resources',
+    title: 'Blog',
     description: `${blogPosts.length} practical, original articles on web development, custom software, SaaS, CRM automation, local SEO, and digital marketing.`,
     path: '/blog/',
     jsonLd: [orgSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }])],
-    bodyHtml: `<main><h1>Blog &amp; Resources</h1><ul>${blogListItems}</ul></main>`,
+    bodyHtml: `<main class="pre"><h1>Find an answer for your business</h1><ul class="links">${blogListItems}</ul></main>`,
   }),
 )
 count++
@@ -252,7 +272,7 @@ for (const post of blogPosts) {
     .filter(Boolean)
     .join('')
 
-  const bodyHtml = `<main><article><h1>${esc(post.title)}</h1><p>${esc(post.excerpt)}</p>${takeawaysHtml}${sectionsHtml}${checklistHtml}${faqHtml}${
+  const bodyHtml = `<main class="pre"><article><h1>${esc(post.title)}</h1><p>${esc(post.excerpt)}</p>${takeawaysHtml}${sectionsHtml}${checklistHtml}${faqHtml}${
     relatedLinks ? `<aside><h2>Related Articles</h2><ul>${relatedLinks}</ul></aside>` : ''
   }</article></main>`
 
@@ -263,7 +283,7 @@ for (const post of blogPosts) {
       description: post.metaDescription,
       path,
       ogType: 'article',
-      image: `images/blog/${post.slug}.svg`,
+      image: 'images/og/blog.jpg',
       jsonLd: schemas,
       bodyHtml,
     }),
@@ -298,7 +318,7 @@ for (const service of services) {
           { name: service.title, path },
         ]),
       ],
-      bodyHtml: `<main><h1>${esc(service.title)}</h1><p>${esc(service.metaDescription)}</p></main>`,
+      bodyHtml: `<main class="pre"><h1>${esc(service.title)}: ${esc(service.heroHeadline)}</h1>${service.intro.map((p) => `<p>${esc(p)}</p>`).join('')}<h2>What we do</h2><ul>${service.solutions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></main>`,
     }),
   )
   count++
@@ -307,7 +327,7 @@ for (const service of services) {
 // 5. Portfolio project pages
 for (const project of projects) {
   const path = `/portfolio/${project.slug}/`
-  const title = `${project.name} — ${project.category}`
+  const title = `${project.name}: ${project.industry} demo`
   const desc = project.shortDescription || project.description || project.name
   writeRoute(
     path,
@@ -315,15 +335,16 @@ for (const project of projects) {
       title,
       description: desc,
       path,
+      image: project.image,
       jsonLd: [
         orgSchema(),
         breadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'Portfolio', path: '/portfolio/' },
+          { name: 'Demos', path: '/portfolio/' },
           { name: project.name, path },
         ]),
       ],
-      bodyHtml: `<main><h1>${esc(project.name)}</h1><p>${esc(desc)}</p><p>${esc(project.description || '')}</p></main>`,
+      bodyHtml: `<main class="pre"><h1>${esc(project.name)}</h1><p>${esc(desc)}</p><p>${esc(project.description || '')}</p></main>`,
     }),
   )
   count++

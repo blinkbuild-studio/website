@@ -8,6 +8,6 @@ describe('Hero', () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }))
     render(<MemoryRouter><Hero /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1 })).toBeVisible()
-    expect(screen.getByRole('link', { name: /start your project/i })).toHaveAttribute('href', '/contact/')
+    expect(screen.getByRole('link', { name: /plan your project/i })).toHaveAttribute('href', '/plan/')
   })
 })

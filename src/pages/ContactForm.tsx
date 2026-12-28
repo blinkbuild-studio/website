@@ -1,7 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Loader2, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { Button } from '../components/ui'
 import { site } from '../data/site'
+import { formService, loadPlan, writeBrief } from '../data/planner'
+import { getProjectBySlug } from '../data/projects'
 
 const serviceOptions = [
   'Website Development',
@@ -46,8 +49,16 @@ const initialState: FormState = {
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
+/** Coming from the planner, the form starts with the brief already written. */
+function fromPlan(): FormState {
+  const plan = loadPlan()
+  return { ...initialState, service: formService(plan), description: writeBrief(plan, plan.like ? getProjectBySlug(plan.like)?.name : undefined) }
+}
+
 export function ContactForm() {
-  const [form, setForm] = useState<FormState>(initialState)
+  const planned = Boolean((useLocation().state as { fromPlan?: boolean } | null)?.fromPlan)
+  const formRef = useRef<HTMLFormElement>(null)
+  const [form, setForm] = useState<FormState>(() => (planned ? fromPlan() : initialState))
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
 
@@ -65,7 +76,9 @@ export function ContactForm() {
     if (!form.description.trim()) next.description = 'Please tell us a little about your project.'
     if (!form.consent) next.consent = 'Please confirm you agree to be contacted about your inquiry.'
     setErrors(next)
-    return Object.keys(next).length === 0
+    const first = Object.keys(initialState).find((k) => next[k as keyof FormState])
+    if (first) formRef.current?.querySelector<HTMLElement>(`#${first}`)?.focus()
+    return !first
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -102,6 +115,7 @@ export function ContactForm() {
       if (res.ok) {
         setStatus('success')
         setForm(initialState)
+        window.scrollTo({ top: 0, behavior: 'instant' })
       } else {
         setStatus('error')
       }
@@ -112,21 +126,26 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="glass-border flex flex-col items-center rounded-2xl bg-[var(--color-card)] p-10 text-center">
+      <div role="status" className="flex flex-col items-center self-start rounded-[32px] bg-light p-10 text-center">
         <CheckCircle2 className="h-10 w-10 text-emerald-600" aria-hidden="true" />
-        <h3 className="mt-4 text-lg font-semibold text-slate-900">Your inquiry has been sent.</h3>
-        <p className="mt-2 max-w-sm text-sm text-[var(--color-muted)]">
-          Thank you for reaching out &mdash; we&rsquo;ll get back to you shortly.
+        <h2 className="mt-4 text-2xl font-extrabold text-ink">Your message has been sent.</h2>
+        <p className="mt-2 max-w-sm text-base text-muted">
+          Thank you. We&rsquo;ll reply to the email address you gave us.
         </p>
         <Button className="mt-6" onClick={() => setStatus('idle')}>
-          Send another inquiry
+          Send another message
         </Button>
       </div>
     )
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="glass-border space-y-5 rounded-2xl bg-[var(--color-card)] p-6 sm:p-8">
+    <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Contact form" className="-mx-5 space-y-6 bg-light px-5 py-8 sm:mx-0 sm:rounded-[32px] sm:p-10">
+      {planned && (
+        <p className="rounded-2xl bg-tint-violet px-5 py-4 text-[15px] leading-relaxed text-ink">
+          <span className="font-bold">Your brief is in the message below.</span> Add your details, change anything you like, then send.
+        </p>
+      )}
       {/* Honeypot — hidden from real visitors, left blank by them; bots often fill every field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Leave this field blank</label>
@@ -134,23 +153,23 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full Name" htmlFor="name" error={errors.name} required>
-          <input id="name" className={inputClass} value={form.name} onChange={(e) => update('name', e.target.value)} />
+        <Field label="Your name" htmlFor="name" error={errors.name} required>
+          <input id="name" autoComplete="name" aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? 'name-error' : undefined} className={inputClass} value={form.name} onChange={(e) => update('name', e.target.value)} />
         </Field>
-        <Field label="Business Name" htmlFor="business" error={errors.business}>
-          <input id="business" className={inputClass} value={form.business} onChange={(e) => update('business', e.target.value)} />
+        <Field label="Business name" htmlFor="business" error={errors.business}>
+          <input id="business" autoComplete="organization" aria-invalid={errors.business ? true : undefined} aria-describedby={errors.business ? 'business-error' : undefined} className={inputClass} value={form.business} onChange={(e) => update('business', e.target.value)} />
         </Field>
-        <Field label="Email Address" htmlFor="email" error={errors.email} required>
-          <input id="email" type="email" className={inputClass} value={form.email} onChange={(e) => update('email', e.target.value)} />
+        <Field label="Email" htmlFor="email" error={errors.email} required>
+          <input id="email" autoComplete="email" aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? 'email-error' : undefined} type="email" className={inputClass} value={form.email} onChange={(e) => update('email', e.target.value)} />
         </Field>
-        <Field label="Phone Number" htmlFor="phone" error={errors.phone} required>
-          <input id="phone" type="tel" className={inputClass} value={form.phone} onChange={(e) => update('phone', e.target.value)} />
+        <Field label="Phone number" htmlFor="phone" error={errors.phone} required>
+          <input id="phone" autoComplete="tel" aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? 'phone-error' : undefined} type="tel" className={inputClass} value={form.phone} onChange={(e) => update('phone', e.target.value)} />
         </Field>
-        <Field label="City / Country" htmlFor="location" error={errors.location}>
-          <input id="location" className={inputClass} value={form.location} onChange={(e) => update('location', e.target.value)} />
+        <Field label="City or country" htmlFor="location" error={errors.location}>
+          <input id="location" autoComplete="address-level2" aria-invalid={errors.location ? true : undefined} aria-describedby={errors.location ? 'location-error' : undefined} className={inputClass} value={form.location} onChange={(e) => update('location', e.target.value)} />
         </Field>
-        <Field label="Required Service" htmlFor="service" error={errors.service} required>
-          <select id="service" className={inputClass} value={form.service} onChange={(e) => update('service', e.target.value)}>
+        <Field label="What do you need?" htmlFor="service" error={errors.service} required>
+          <select id="service" aria-invalid={errors.service ? true : undefined} aria-describedby={errors.service ? 'service-error' : undefined} className={inputClass} value={form.service} onChange={(e) => update('service', e.target.value)}>
             <option value="">Select a service</option>
             {serviceOptions.map((s) => (
               <option key={s} value={s}>
@@ -161,8 +180,8 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <Field label="Estimated Budget" htmlFor="budget" error={errors.budget}>
-        <select id="budget" className={inputClass} value={form.budget} onChange={(e) => update('budget', e.target.value)}>
+      <Field label="Budget in mind" htmlFor="budget" error={errors.budget}>
+        <select id="budget" aria-invalid={errors.budget ? true : undefined} aria-describedby={errors.budget ? 'budget-error' : undefined} className={inputClass} value={form.budget} onChange={(e) => update('budget', e.target.value)}>
           <option value="">Select a range</option>
           {budgetOptions.map((b) => (
             <option key={b} value={b}>
@@ -172,10 +191,10 @@ export function ContactForm() {
         </select>
       </Field>
 
-      <Field label="Project Description" htmlFor="description" error={errors.description} required>
+      <Field label="About the project" htmlFor="description" error={errors.description} required>
         <textarea
-          id="description"
-          rows={5}
+          id="description" aria-invalid={errors.description ? true : undefined} aria-describedby={errors.description ? 'description-error' : undefined}
+          rows={planned ? 12 : 6}
           className={inputClass}
           value={form.description}
           onChange={(e) => update('description', e.target.value)}
@@ -183,32 +202,35 @@ export function ContactForm() {
       </Field>
 
       <div>
-        <label className="flex items-start gap-3 text-sm text-[var(--color-muted)]">
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 leading-relaxed text-muted">
           <input
+            id="consent"
             type="checkbox"
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 bg-white accent-blue-600"
+            aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={errors.consent ? 'consent-error' : undefined}
+            className="mt-0.5 h-5 w-5 flex-shrink-0 accent-[#124bd6]"
             checked={form.consent}
             onChange={(e) => update('consent', e.target.checked)}
           />
-          <span>I agree to be contacted about my inquiry and understand my details will be used only for that purpose.</span>
+          <span>You may contact me about this message. My details are used only for that.</span>
         </label>
-        {errors.consent && <p className="mt-1.5 text-xs text-red-400">{errors.consent}</p>}
+        {errors.consent && <p id="consent-error" role="alert" className="mt-2 text-sm font-semibold text-red-700">{errors.consent}</p>}
       </div>
 
       {status === 'error' && (
-        <p className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <AlertTriangle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-          Something went wrong sending your inquiry. Please try again, or email us directly at {site.email}.
+          Your message was not sent. Please try again, or email us at {site.email}.
         </p>
       )}
 
-      <Button type="submit" variant="primary" className="w-full sm:w-auto">
+      <Button type="submit" variant="primary" className="h-14 w-full !px-9 !text-base sm:w-auto">
         {status === 'submitting' ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending...
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending
           </>
         ) : (
-          'Send Inquiry'
+          'Send message'
         )}
       </Button>
     </form>
@@ -216,7 +238,7 @@ export function ContactForm() {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
+  'min-h-13 w-full rounded-2xl border border-[#8b95bb] bg-white px-4 py-3 text-base text-ink focus:border-blue focus:outline-2 focus:outline-blue aria-invalid:border-red-600'
 
 function Field({
   label,
@@ -233,13 +255,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-slate-900">
+      <label htmlFor={htmlFor} className="mb-2 block font-bold text-ink">
         {label}
-        {required && <span className="text-blue-600"> *</span>}
+        {!required && <span className="font-normal text-muted"> (optional)</span>}
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 text-xs text-red-600" role="alert">
+        <p id={`${htmlFor}-error`} className="mt-2 text-sm font-semibold text-red-700" role="alert">
           {error}
         </p>
       )}

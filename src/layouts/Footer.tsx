@@ -1,126 +1,54 @@
-import { Mail } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Container } from '../components/ui'
 import { InstagramIcon } from '../components/InstagramIcon'
 import { Logo } from '../components/Logo'
 import { site, footerLinks } from '../data/site'
-import { services } from '../data/services'
-import { cn } from '../lib/cn'
+import { softwareServices, marketingServices } from '../data/services'
+
+const linkClass = 'inline-block py-1.5 text-[15px] text-muted hover:text-blue'
+
+function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <div>
+      <h2 className="text-[15px] font-bold tracking-normal text-ink">{title}</h2>
+      <ul className="mt-2">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link to={l.href} className={linkClass}>{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export function Footer() {
-  const isHome = useLocation().pathname === '/'
-  const year = new Date().getFullYear()
-
   return (
-    <footer
-      className={cn(
-        'border-t pt-16 pb-8',
-        isHome ? 'border-[var(--color-border-dark)] bg-[var(--color-bg-secondary-dark)]' : 'border-slate-200 bg-[var(--color-bg-secondary)]'
-      )}
-    >
+    <footer className="border-t border-line bg-light pb-8 pt-16">
       <Container>
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
-          <div className="col-span-2">
-            <p className={cn('flex items-center gap-2.5 text-lg font-bold', isHome ? 'text-[var(--color-ink-dark)]' : 'text-slate-900')}>
+        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.8fr_1.2fr_1fr]">
+          <div>
+            <p className="flex items-center gap-2.5 text-lg font-bold text-ink">
               <Logo />
               <span>blinkbuild<span className="text-gradient">.studio</span></span>
             </p>
-            <p className={cn('mt-4 max-w-sm text-sm leading-relaxed', isHome ? 'text-[var(--color-muted-dark)]' : 'text-[var(--color-muted)]')}>
-              {site.description}
-            </p>
-
-            <ul className="mt-5 space-y-2.5">
-              <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className={cn(
-                    'flex items-center gap-2 text-sm hover:text-blue-600',
-                    isHome ? 'text-[var(--color-muted-dark)] hover:text-[var(--color-cyan-dark)]' : 'text-[var(--color-muted)]'
-                  )}
-                >
-                  <Mail className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {site.email}
-                </a>
-              </li>
-            </ul>
-
-            <div className="mt-5 flex items-center gap-3">
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="blinkbuild.studio on Instagram"
-                className={cn(
-                  'flex h-10 w-10 items-center justify-center rounded-full',
-                  isHome
-                    ? 'border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] text-[var(--color-muted-dark)] hover:border-[var(--color-blue-dark)] hover:text-[var(--color-cyan-dark)]'
-                    : 'glass-border bg-white text-slate-700 hover:border-blue-300 hover:text-blue-600'
-                )}
-              >
-                <InstagramIcon className="h-4 w-4" aria-hidden="true" />
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">{site.description}</p>
+            <a href={`mailto:${site.email}`} className="mt-5 inline-block py-1.5 font-semibold text-ink underline decoration-lilac decoration-2 underline-offset-4 hover:text-blue">{site.email}</a>
+            <div>
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink hover:text-blue">
+                <InstagramIcon className="h-5 w-5" aria-hidden="true" /> {site.instagramHandle}
               </a>
             </div>
           </div>
-
-          <div>
-            <p className={cn('text-sm font-semibold', isHome ? 'text-[var(--color-ink-dark)]' : 'text-slate-900')}>Explore</p>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.explore.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    to={l.href}
-                    className={cn(
-                      'text-sm hover:text-blue-600',
-                      isHome ? 'text-[var(--color-muted-dark)] hover:text-[var(--color-cyan-dark)]' : 'text-[var(--color-muted)]'
-                    )}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className={cn('text-sm font-semibold', isHome ? 'text-[var(--color-ink-dark)]' : 'text-slate-900')}>Services</p>
-            <ul className="mt-4 space-y-3">
-              {services.slice(0, 6).map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    to={`/${s.slug}/`}
-                    className={cn(
-                      'text-sm hover:text-blue-600',
-                      isHome ? 'text-[var(--color-muted-dark)] hover:text-[var(--color-cyan-dark)]' : 'text-[var(--color-muted)]'
-                    )}
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title="Explore" links={footerLinks.explore} />
+          <Column title="Websites and software" links={softwareServices.map((s) => ({ label: s.title, href: `/${s.slug}/` }))} />
+          <Column title="Marketing" links={marketingServices.map((s) => ({ label: s.title, href: `/${s.slug}/` }))} />
         </div>
-
-        <div
-          className={cn(
-            'mt-12 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center',
-            isHome ? 'border-[var(--color-border-dark)]' : 'border-slate-200'
-          )}
-        >
-          <p className={cn('text-xs', isHome ? 'text-[var(--color-muted-dark)]' : 'text-[var(--color-muted)]')}>
-            &copy; {year} blinkbuild.studio. Based in Jaipur, India &mdash; serving clients across India and internationally.
-          </p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center">
+          <p>&copy; {new Date().getFullYear()} blinkbuild.studio, Jaipur, India</p>
           <div className="flex gap-6">
             {footerLinks.legal.map((l) => (
-              <Link
-                key={l.href}
-                to={l.href}
-                className={cn(
-                  'text-xs hover:text-blue-600',
-                  isHome ? 'text-[var(--color-muted-dark)] hover:text-[var(--color-cyan-dark)]' : 'text-[var(--color-muted)]'
-                )}
-              >
-                {l.label}
-              </Link>
+              <Link key={l.href} to={l.href} className="py-1.5 hover:text-blue">{l.label}</Link>
             ))}
           </div>
         </div>

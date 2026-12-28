@@ -12,10 +12,10 @@ type SeoProps = {
   image?: string // path relative to site root, e.g. "images/projects/foo.webp"
 }
 
-export function Seo({ title, description, path, jsonLd, noIndex, image }: SeoProps) {
+export function Seo({ title, description, path, jsonLd, noIndex, image = 'images/og/site.jpg' }: SeoProps) {
   const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`
   const canonical = `${site.url}${path}`
-  const ogImage = image ? `${site.url}/${image}` : undefined
+  const ogImage = `${site.url}/${image}`
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 
   return (

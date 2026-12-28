@@ -1,4 +1,4 @@
-// Central site configuration — the single source of truth for contact details.
+// Central site configuration: the single source of truth for contact details.
 // Every component (header, footer, contact page, JSON-LD) reads from here.
 export const site = {
   name: 'blinkbuild.studio',
@@ -23,18 +23,20 @@ export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Demos', href: '/portfolio/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/contact/' },
 ]
 
 export const footerLinks = {
   explore: [
-    { label: 'About Me', href: '/about/' },
+    { label: 'Plan your project', href: '/plan/' },
     { label: 'Services', href: '/services/' },
-    { label: 'Portfolio', href: '/portfolio/' },
+    { label: 'Demos', href: '/portfolio/' },
     { label: 'Blog', href: '/blog/' },
-    { label: 'Contact Us', href: '/contact/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Contact', href: '/contact/' },
+    { label: 'Work with us in Jaipur', href: '/website-development-company-jaipur/' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy-policy/' },

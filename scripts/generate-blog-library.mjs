@@ -4,7 +4,7 @@
 // Outputs:
 // - public/data/blog-index.json (lightweight index metadata for fast search/filtering/pagination)
 // - public/data/posts/<slug>.json (per-article deep JSON loaded on-demand)
-// - public/images/blog/<slug>.svg (1,000 topic-tailored 1200x630 cover SVGs)
+// - public/images/blog/<slug>.svg (one light title card per article)
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { blogPosts as authoredPosts } from '../src/data/blog.ts'
@@ -221,11 +221,11 @@ const enrichedAuthoredPosts = authoredPosts.map((post) => {
     baseFaqs.push(
       {
         q: `How should a growing business start implementing ${post.tags[0] || post.category}?`,
-        a: `Begin with a focused 1-page scope targeting your single biggest bottleneck, launch a clean Phase 1 in 2–4 weeks, and refine based on real user and conversion metrics.`,
+        a: `Begin with a focused 1-page scope targeting your single biggest bottleneck, launch a small first version, and refine based on real user and conversion metrics.`,
       },
       {
         q: `Can blinkbuild.studio handle both the technical build and ongoing SEO or marketing?`,
-        a: `Yes. blinkbuild.studio unites custom software engineering, website development, and practical digital marketing under one roof for businesses in Jaipur, across India, and internationally.`,
+        a: `Yes. blinkbuild.studio does custom software, website development and digital marketing for businesses in Jaipur, across India and internationally.`,
       },
     )
   }
@@ -239,6 +239,7 @@ const enrichedAuthoredPosts = authoredPosts.map((post) => {
 
   return {
     ...post,
+    author: 'blinkbuild.studio',
     readTime: estimateReadTime(sections),
     sections,
     keyTakeaways,
@@ -314,10 +315,10 @@ for (let aIdx = 0; aIdx < ANGLES.length; aIdx++) {
         ],
       },
       {
-        heading: `6. How blinkbuild.studio Partners With ${ind.name}`,
+        heading: `6. How blinkbuild.studio Can Help ${ind.name}`,
         paragraphs: [
-          `Founded by a Software Engineer in Jaipur, Rajasthan and serving clients across India and internationally, blinkbuild.studio brings custom software development and practical digital marketing together under one roof.`,
-          `Whether your ${ind.name.toLowerCase()} team needs a fast pre-rendered website, a custom CRM or admin dashboard, WhatsApp and API automation, or structured Local SEO and Instagram growth, we work in transparent weekly milestones with full code and asset ownership.`,
+          `blinkbuild.studio is a freelance software development and digital marketing business based in Jaipur, Rajasthan, working with businesses across India and internationally.`,
+          `Whether your ${ind.name.toLowerCase()} team needs a fast pre-rendered website, a custom CRM or admin dashboard, WhatsApp and API automation, or structured Local SEO and Instagram growth, you can start by writing a short brief in the project planner on this site.`,
         ],
       },
     ]
@@ -335,7 +336,7 @@ for (let aIdx = 0; aIdx < ANGLES.length; aIdx++) {
       excerpt,
       metaDescription,
       date: isoDate,
-      author: 'blinkbuild.studio Team',
+      author: 'blinkbuild.studio',
       category: angle.cat,
       tags: [...angle.tags, ind.name.split(' ')[0]],
       readTime: estimateReadTime(sections),
@@ -345,7 +346,7 @@ for (let aIdx = 0; aIdx < ANGLES.length; aIdx++) {
       faqs: [
         {
           q: `How quickly can ${ind.name} implement ${angle.tags[0].toLowerCase()} improvements?`,
-          a: `Focused website, SEO, or automation upgrades typically roll out in clean 2- to 4-week milestones so your team sees real improvements without disrupting daily ${ind.workflow}.`,
+          a: `It depends on the scope. Splitting the work into small milestones lets your team see improvements early without disrupting daily ${ind.workflow}. A realistic schedule comes after the first conversation.`,
         },
         {
           q: `Do ${ind.name} need an enterprise budget to get started?`,
@@ -353,7 +354,7 @@ for (let aIdx = 0; aIdx < ANGLES.length; aIdx++) {
         },
         {
           q: `Will our team own the website, code, domain, and customer data?`,
-          a: `Yes. Your business retains 100% ownership of its domain, Git repository, cloud hosting, Google Search Console, and database with zero vendor lock-in.`,
+          a: `Ask for this in writing before any project starts, with whoever you hire. Your domain, code repository, hosting, Google Search Console and database should all sit in accounts your business controls.`,
         },
         {
           q: `Can this integrate with WhatsApp and the tools our ${ind.name.toLowerCase()} team already uses?`,
@@ -410,77 +411,17 @@ function esc(s = '') {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-const PALETTES = {
-  'Web Development': { a: '#1D6FF2', b: '#06B6D4', glow: '#2563EB', pill: '#0EA5E9' },
-  'Software Development': { a: '#6366F1', b: '#22D3EE', glow: '#4F46E5', pill: '#818CF8' },
-  'Digital Marketing': { a: '#06B6D4', b: '#3B82F6', glow: '#0891B2', pill: '#22D3EE' },
-  'Local Business': { a: '#10B981', b: '#06B6D4', glow: '#059669', pill: '#34D399' },
-  'AI & Automation': { a: '#8B5CF6', b: '#06B6D4', glow: '#7C3AED', pill: '#A78BFA' },
-  'Business Tips': { a: '#3B82F6', b: '#38BDF8', glow: '#1D4ED8', pill: '#60A5FA' },
+// The blog itself builds its pictures from the 3D objects (src/components/BlogCover.tsx).
+// These files keep the older image addresses working, in the same light brand style.
+const GROUNDS = {
+  'Web Development': ['#eaeffc', '#124bd6'],
+  'Software Development': ['#e2effd', '#124bd6'],
+  'Digital Marketing': ['#ece4fb', '#5d14b8'],
+  'Local Business': ['#dfe6fd', '#124bd6'],
+  'AI & Automation': ['#ece4fb', '#5d14b8'],
+  'Business Tips': ['#eaeffc', '#5d14b8'],
 }
-
-function pickScene(post) {
-  const s = `${post.slug} ${post.title} ${post.tags.join(' ')}`.toLowerCase()
-  if (s.includes('whatsapp')) return 'whatsapp'
-  if (s.includes('api') || s.includes('webhook')) return 'api'
-  if (s.includes('crm') || s.includes('spreadsheet') || s.includes('pipeline')) return 'crm'
-  if (s.includes('speed') || s.includes('vitals') || s.includes('performance')) return 'speed'
-  if (s.includes('mobile') || s.includes('pwa')) return 'mobile'
-  if (s.includes('healthcare') || s.includes('clinic') || s.includes('dental') || s.includes('diagnostic')) return 'healthcare'
-  if (s.includes('real-estate') || s.includes('property') || s.includes('construction') || s.includes('interior')) return 'realestate'
-  if (s.includes('restaurant') || s.includes('hotel') || s.includes('travel') || s.includes('event')) return 'restaurant'
-  if (s.includes('lms') || s.includes('edtech') || s.includes('coaching') || s.includes('school')) return 'edtech'
-  if (s.includes('ecommerce') || s.includes('shopify') || s.includes('inventory') || s.includes('jewelry') || s.includes('catalog') || s.includes('wholesale')) return 'ecommerce'
-  if (s.includes('database') || s.includes('multi-tenant') || s.includes('saas') || s.includes('sql')) return 'database'
-  if (s.includes('security') || s.includes('ssl') || s.includes('rbac') || s.includes('backup')) return 'security'
-  if (s.includes('instagram') || s.includes('facebook') || s.includes('social')) return 'social'
-  if (s.includes('jaipur') || s.includes('local-seo') || s.includes('google-business') || s.includes('reviews')) return 'localseo'
-  if (s.includes('schema') || s.includes('aeo') || s.includes('seo')) return 'seo'
-  if (s.includes('dashboard') || s.includes('ui-ux') || s.includes('landing') || s.includes('portal')) return 'dashboard'
-  if (s.includes('payment') || s.includes('billing') || s.includes('ads') || s.includes('funnel') || s.includes('lead')) return 'funnel'
-  return 'checklist'
-}
-
-function renderScene(scene, pal) {
-  switch (scene) {
-    case 'whatsapp':
-      return `<rect x="655" y="140" width="205" height="140" rx="22" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.5" stroke-width="2"/><circle cx="700" cy="185" r="20" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2"/><path d="M692 185 l5 5 l11 -11" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="735" y="172" width="95" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.85"/><path d="M860 210 C905 210, 905 295, 945 295" stroke="${pal.b}" stroke-width="3" stroke-dasharray="7 6" fill="none"/><rect x="945" y="215" width="190" height="245" rx="22" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.5" stroke-width="2"/><rect x="970" y="265" width="140" height="44" rx="12" fill="#16294A"/><rect x="970" y="325" width="140" height="44" rx="12" fill="#16294A"/><rect x="970" y="385" width="140" height="44" rx="12" fill="#16294A"/>`
-    case 'api':
-      return `<polygon points="890,220 965,263 965,350 890,393 815,350 815,263" fill="#0F1D36" stroke="${pal.b}" stroke-width="3"/><text x="890" y="314" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">API</text><line x1="815" y1="270" x2="725" y2="210" stroke="${pal.b}" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="815" y1="345" x2="725" y2="415" stroke="${pal.a}" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="965" y1="270" x2="1055" y2="210" stroke="${pal.b}" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="965" y1="345" x2="1055" y2="415" stroke="${pal.a}" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="650" y="165" width="90" height="72" rx="16" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.6" stroke-width="2"/><rect x="650" y="380" width="90" height="72" rx="16" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.6" stroke-width="2"/><rect x="1040" y="165" width="90" height="72" rx="16" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.6" stroke-width="2"/><rect x="1040" y="380" width="90" height="72" rx="16" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.6" stroke-width="2"/>`
-    case 'crm':
-      return `<rect x="645" y="135" width="490" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.35" stroke-width="2"/><rect x="670" y="165" width="136" height="305" rx="14" fill="#132544"/><rect x="822" y="165" width="136" height="305" rx="14" fill="#132544"/><rect x="974" y="165" width="136" height="305" rx="14" fill="#132544"/><rect x="684" y="184" width="68" height="9" rx="4.5" fill="${pal.b}"/><rect x="836" y="184" width="74" height="9" rx="4.5" fill="${pal.a}"/><rect x="988" y="184" width="64" height="9" rx="4.5" fill="#34D399"/><rect x="684" y="214" width="108" height="60" rx="10" fill="#1B3259"/><rect x="836" y="214" width="108" height="60" rx="10" fill="#1B3259"/><rect x="836" y="290" width="108" height="60" rx="10" fill="#1B3259"/><rect x="988" y="214" width="108" height="60" rx="10" fill="#1B3259"/>`
-    case 'speed':
-      return `<circle cx="890" cy="325" r="152" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.25" stroke-width="2"/><path d="M772 350 A120 120 0 1 1 1008 350" fill="none" stroke="#1E3357" stroke-width="22" stroke-linecap="round"/><path d="M772 350 A120 120 0 1 1 996 270" fill="none" stroke="url(#gradAccent)" stroke-width="22" stroke-linecap="round"/><line x1="890" y1="325" x2="972" y2="255" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><circle cx="890" cy="325" r="13" fill="${pal.b}"/>`
-    case 'mobile':
-      return `<rect x="650" y="150" width="335" height="238" rx="18" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.45" stroke-width="2"/><rect x="678" y="205" width="140" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.85"/><rect x="678" y="266" width="95" height="34" rx="10" fill="${pal.a}"/><rect x="945" y="195" width="175" height="312" rx="28" fill="#0B1528" stroke="${pal.b}" stroke-width="3"/><rect x="968" y="240" width="128" height="82" rx="14" fill="url(#gradAccent)" fill-opacity="0.3"/><rect x="968" y="340" width="128" height="46" rx="10" fill="#16294A"/><rect x="968" y="400" width="128" height="46" rx="10" fill="#16294A"/>`
-    case 'healthcare':
-      return `<rect x="665" y="135" width="450" height="360" rx="26" fill="#0F1D36" stroke="#34D399" stroke-opacity="0.45" stroke-width="2"/><circle cx="745" cy="215" r="38" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2.5"/><rect x="739" y="197" width="12" height="36" rx="4" fill="#34D399"/><rect x="727" y="209" width="36" height="12" rx="4" fill="#34D399"/><rect x="810" y="196" width="180" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.9"/><rect x="705" y="285" width="370" height="72" rx="14" fill="#152A4A"/><rect x="705" y="382" width="370" height="70" rx="16" fill="#10B981" fill-opacity="0.2" stroke="#34D399"/>`
-    case 'realestate':
-      return `<rect x="655" y="135" width="470" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.4" stroke-width="2"/><rect x="685" y="165" width="410" height="44" rx="12" fill="#162A4C"/><rect x="685" y="232" width="195" height="230" rx="16" fill="#162A4C"/><rect x="900" y="232" width="195" height="230" rx="16" fill="#162A4C"/><polygon points="782,265 725,310 839,310" fill="${pal.b}" fill-opacity="0.5"/><rect x="742" y="310" width="80" height="58" rx="4" fill="${pal.a}" fill-opacity="0.45"/><polygon points="997,265 940,310 1054,310" fill="${pal.a}" fill-opacity="0.5"/><rect x="957" y="310" width="80" height="58" rx="4" fill="${pal.b}" fill-opacity="0.45"/>`
-    case 'restaurant':
-      return `<rect x="665" y="135" width="450" height="360" rx="26" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.45" stroke-width="2"/><circle cx="890" cy="245" r="66" fill="#162A4C" stroke="${pal.b}" stroke-width="3"/><rect x="720" y="348" width="155" height="44" rx="12" fill="#162A4C"/><rect x="905" y="348" width="155" height="44" rx="12" fill="#162A4C"/><rect x="720" y="414" width="340" height="48" rx="14" fill="url(#gradAccent)"/>`
-    case 'edtech':
-      return `<rect x="655" y="135" width="470" height="360" rx="24" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.45" stroke-width="2"/><polygon points="890,175 980,212 890,248 800,212" fill="${pal.b}" fill-opacity="0.3" stroke="${pal.b}" stroke-width="2.5"/><rect x="700" y="280" width="380" height="44" rx="12" fill="#162A4C"/><rect x="700" y="280" width="260" height="44" rx="12" fill="url(#gradAccent)" fill-opacity="0.6"/><rect x="700" y="348" width="178" height="110" rx="14" fill="#162A4C"/><rect x="902" y="348" width="178" height="110" rx="14" fill="#162A4C"/>`
-    case 'ecommerce':
-      return `<rect x="650" y="135" width="480" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.4" stroke-width="2"/><rect x="680" y="168" width="132" height="148" rx="16" fill="#162A4C"/><rect x="826" y="168" width="132" height="148" rx="16" fill="#162A4C"/><rect x="972" y="168" width="132" height="148" rx="16" fill="#162A4C"/><rect x="680" y="344" width="424" height="116" rx="16" fill="#132544"/><rect x="935" y="380" width="140" height="44" rx="12" fill="url(#gradAccent)"/>`
-    case 'database':
-      return `<ellipse cx="890" cy="195" rx="145" ry="42" fill="#162A4C" stroke="${pal.b}" stroke-width="2.5"/><path d="M745 195 v95 c0 23 65 42 145 42 s145 -19 145 -42 v-95" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.65" stroke-width="2.5"/><path d="M745 290 v95 c0 23 65 42 145 42 s145 -19 145 -42 v-95" fill="#0D1930" stroke="${pal.a}" stroke-opacity="0.7" stroke-width="2.5"/>`
-    case 'security':
-      return `<path d="M890 130 L1035 188 V315 C1035 408 970 468 890 500 C810 468 745 408 745 315 V188 Z" fill="#0F1D36" stroke="${pal.b}" stroke-width="3"/><path d="M848 315 l28 28 l58 -62" stroke="#34D399" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    case 'social':
-      return `<rect x="650" y="175" width="215" height="275" rx="22" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.55" stroke-width="2"/><rect x="745" y="135" width="235" height="300" rx="24" fill="#132544" stroke="${pal.b}" stroke-width="2.5"/><rect x="935" y="190" width="185" height="270" rx="22" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.5" stroke-width="2"/><rect x="775" y="172" width="175" height="115" rx="14" fill="url(#gradAccent)" fill-opacity="0.35"/>`
-    case 'localseo':
-      return `<rect x="655" y="145" width="470" height="60" rx="30" fill="#0F1D36" stroke="${pal.b}" stroke-width="2.5"/><rect x="655" y="232" width="470" height="250" rx="24" fill="#0F1D36" stroke="${pal.a}" stroke-opacity="0.4" stroke-width="2"/><path d="M890 272 C855 272 828 299 828 334 C828 380 890 438 890 438 C890 438 952 380 952 334 C952 299 925 272 890 272 Z" fill="url(#gradAccent)" fill-opacity="0.35" stroke="${pal.b}" stroke-width="3"/><circle cx="890" cy="332" r="22" fill="#34D399"/>`
-    case 'seo':
-      return `<rect x="655" y="135" width="470" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.4" stroke-width="2"/><rect x="690" y="172" width="400" height="52" rx="14" fill="#162A4C"/><rect x="690" y="248" width="400" height="64" rx="14" fill="#162A4C" stroke="#34D399" stroke-opacity="0.5"/><rect x="690" y="328" width="400" height="64" rx="14" fill="#162A4C"/>`
-    case 'dashboard':
-      return `<rect x="645" y="135" width="490" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.45" stroke-width="2"/><rect x="645" y="135" width="115" height="360" rx="24" fill="#0B1528"/><rect x="782" y="168" width="155" height="88" rx="14" fill="#162A4C"/><rect x="955" y="168" width="155" height="88" rx="14" fill="#162A4C"/><rect x="782" y="278" width="328" height="186" rx="16" fill="#132544"/><path d="M808 426 Q865 360 925 385 T1084 312" stroke="url(#gradAccent)" stroke-width="5" fill="none" stroke-linecap="round"/>`
-    case 'funnel':
-      return `<rect x="655" y="135" width="470" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.4" stroke-width="2"/><rect x="705" y="340" width="62" height="115" rx="12" fill="#162A4C"/><rect x="795" y="290" width="62" height="165" rx="12" fill="${pal.a}" fill-opacity="0.55"/><rect x="885" y="235" width="62" height="220" rx="12" fill="${pal.a}"/><rect x="975" y="180" width="62" height="275" rx="12" fill="url(#gradAccent)"/>`
-    default:
-      return `<rect x="665" y="135" width="450" height="360" rx="24" fill="#0F1D36" stroke="${pal.b}" stroke-opacity="0.4" stroke-width="2"/><circle cx="725" cy="215" r="18" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2.5"/><rect x="765" y="207" width="290" height="16" rx="8" fill="#E2E8F0" fill-opacity="0.88"/><circle cx="725" cy="295" r="18" fill="${pal.b}" fill-opacity="0.2" stroke="${pal.b}" stroke-width="2.5"/><rect x="765" y="287" width="250" height="16" rx="8" fill="#E2E8F0" fill-opacity="0.78"/><circle cx="725" cy="375" r="18" fill="${pal.a}" fill-opacity="0.2" stroke="${pal.a}" stroke-width="2.5"/><rect x="765" y="367" width="270" height="16" rx="8" fill="#E2E8F0" fill-opacity="0.68"/>`
-  }
-}
+const PIXELS = [[905, 250, 120, '#2b97f3'], [1040, 170, 74, '#124bd6'], [1000, 390, 58, '#5d14b8'], [840, 170, 46, '#124bd6'], [1080, 300, 34, '#2b97f3'], [860, 410, 28, '#c9cffb']]
 
 function wrapTitle(title, maxChars = 22) {
   const words = title.split(/\s+/)
@@ -502,13 +443,13 @@ function wrapTitle(title, maxChars = 22) {
   return lines
 }
 
+const FONT = 'font-family="Red Hat Display,system-ui,-apple-system,sans-serif"'
 for (const post of allPosts) {
-  const pal = PALETTES[post.category] || PALETTES['Web Development']
-  const scene = pickScene(post)
-  const titleLines = wrapTitle(post.title, 22)
-  const tagText = post.tags.slice(0, 2).map((t) => `#${t.replace(/\s+/g, '')}`).join('   ')
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${esc(post.title)}"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070D1B"/><stop offset="55%" stop-color="#0C1930"/><stop offset="100%" stop-color="#091326"/></linearGradient><radialGradient id="glow1" cx="78%" cy="35%" r="48%"><stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.34"/><stop offset="100%" stop-color="${pal.glow}" stop-opacity="0"/></radialGradient><linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.a}"/><stop offset="100%" stop-color="${pal.b}"/></linearGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#glow1)"/><rect x="0" y="0" width="1200" height="6" fill="url(#gradAccent)"/><rect x="72" y="88" width="${Math.max(175, post.category.length * 11 + 48)}" height="40" rx="20" fill="${pal.a}" fill-opacity="0.18" stroke="${pal.pill}" stroke-opacity="0.55" stroke-width="1.5"/><text x="96" y="114" fill="${pal.pill}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700" letter-spacing="0.8">${esc(post.category.toUpperCase())}</text>${titleLines.map((line, idx) => `<text x="72" y="${214 + idx * 60}" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="46" font-weight="800">${esc(line)}</text>`).join('')}<rect x="72" y="420" width="84" height="5" rx="2.5" fill="url(#gradAccent)"/><text x="72" y="466" fill="#94A3B8" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="500">${esc(tagText)}</text><text x="72" y="556" fill="#E2E8F0" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">blinkbuild.studio</text><text x="280" y="556" fill="#64748B" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="500">·  ${esc(post.readTime)}</text>${renderScene(scene, pal)}</svg>`
+  const [ground, ink] = GROUNDS[post.category] ?? GROUNDS['Web Development']
+  const shift = [...post.slug].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)
+  const pixels = PIXELS.map(([x, y, size, color], i) => `<rect x="${x + ((shift >>> i) % 5) * 9 - 18}" y="${y + ((shift >>> (i + 3)) % 5) * 9 - 18}" width="${size}" height="${size}" rx="${size * 0.16}" fill="${color}"/>`).join('')
+  const title = wrapTitle(post.title, 24).map((line, i) => `<text x="72" y="${236 + i * 66}" fill="#0b1240" ${FONT} font-size="54" font-weight="800" letter-spacing="-1.5">${esc(line)}</text>`).join('')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${esc(post.title)}"><rect width="1200" height="630" fill="${ground}"/>${pixels}<text x="72" y="132" fill="${ink}" ${FONT} font-size="26" font-weight="700">${esc(post.category)}</text>${title}<text x="72" y="556" fill="#0b1240" ${FONT} font-size="26" font-weight="800">blinkbuild<tspan fill="#124bd6">.studio</tspan></text></svg>`
   writeFileSync(`${imgDir}/${post.slug}.svg`, svg, 'utf-8')
 }
 

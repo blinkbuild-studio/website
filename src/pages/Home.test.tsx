@@ -1,26 +1,19 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { HelmetProvider } from 'react-helmet-async'
+import { projects } from '../data/projects'
+import { industries } from '../data/content'
+import Home from './Home'
 
-// useScrollReveal registers the GSAP ScrollTrigger plugin at module scope, which calls
-// matchMedia during import — jsdom only has matchMedia once a test stubs it, so the
-// stub must land before Home (and its transitive import of useScrollReveal) is loaded,
-// hence the dynamic import below rather than a static one.
-vi.stubGlobal('matchMedia', (q: string) => ({
-  matches: false,
-  media: q,
-  addEventListener() {},
-  removeEventListener() {},
-}))
+vi.stubGlobal('matchMedia', (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }))
 
-vi.mock('../three/Hero3D', () => ({
-  Hero3D: () => <div data-testid="hero3d-stub" />,
-}))
-
-describe('Home integration', () => {
-  it('renders exactly one pinned section (the Hero)', async () => {
-    const { default: Home } = await import('./Home')
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
-    expect(container.querySelectorAll('[data-hero-pin]').length).toBeLessThanOrEqual(1)
+describe('Home', () => {
+  it('has one h1, a link to every demo and a planner link for every industry', () => {
+    const { container } = render(<HelmetProvider><MemoryRouter><Home /></MemoryRouter></HelmetProvider>)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))
+    for (const p of projects) expect(hrefs).toContain(p.liveUrl)
+    for (const i of industries) expect(hrefs).toContain(`/plan/?for=${i.plan}`)
   })
 })

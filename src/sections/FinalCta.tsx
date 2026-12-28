@@ -1,4 +1,5 @@
-import { Container, Button } from '../components/ui'
+import { Link } from 'react-router-dom'
+import { Container } from '../components/ui'
 import { assetUrl } from '../utils/assetUrl'
 import { site } from '../data/site'
 
@@ -12,9 +13,10 @@ export function FinalCta() {
             Share your idea and we&rsquo;ll get back to you. You can also write to{' '}
             <a href={`mailto:${site.email}`} className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">{site.email}</a>.
           </p>
-          <Button dark to="/contact/" variant="primary" className="mt-8 bg-white text-[var(--color-navy)] hover:bg-[#dfe6ff]">
-            Start a project
-          </Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/plan/" className="inline-flex h-13 items-center rounded-full bg-white px-7 font-semibold text-navy transition-colors hover:bg-tint">Plan your project</Link>
+            <Link to="/contact/" className="inline-flex h-13 items-center rounded-full px-7 font-semibold text-white ring-1 ring-white/45 transition-colors hover:bg-white/10">Write to us</Link>
+          </div>
         </div>
         <img src={assetUrl('images/3d/logo.webp')} alt="" width={800} height={720} loading="lazy" className="mx-auto w-full max-w-[420px]" />
       </Container>

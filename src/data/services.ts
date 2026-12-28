@@ -1,8 +1,9 @@
+import type { ServiceObject } from '../three/objects'
+
 export type Service = {
   slug: string
   category: 'Software Development' | 'Digital Marketing'
-  icon: string // lucide-react icon name
-  image: string // path relative to public/
+  object: ServiceObject // the 3D object that stands for this service
   title: string
   shortDescription: string
   metaDescription: string
@@ -20,16 +21,15 @@ export const services: Service[] = [
   {
     slug: 'custom-software-development',
     category: 'Software Development',
-    icon: 'Code2',
-    image: 'images/services/custom-software-development.png',
+    object: 'custom',
     title: 'Custom Software Development',
     shortDescription: 'Software built around how your business actually works, not the other way around.',
     metaDescription:
       'Freelance custom software developer in Jaipur building business-specific applications, internal tools and automation systems for businesses across India and internationally.',
     heroHeadline: 'Software built around your business, not a template.',
     intro: [
-      'Off-the-shelf tools are built for the average business — which means every business using them is working around compromises. Custom software removes those compromises by starting from your actual workflow, not a generic one.',
-      'I design and build applications that map to how your team really operates: your approval chains, your data, your edge cases.',
+      'Off-the-shelf tools are built for the average business, which means every business using them is working around compromises. Custom software removes those compromises by starting from your actual workflow, not a generic one.',
+      'We design and build applications that map to how your team really operates: your approval chains, your data, your edge cases.',
     ],
     problems: [
       'You are stitching together five different tools to make one process work.',
@@ -42,7 +42,7 @@ export const services: Service[] = [
       'A system that grows with you, instead of forcing you to change how you work.',
     ],
     benefits: [
-      'No paying for unused features — every part of the system earns its place.',
+      'No paying for unused features. Every part of the system earns its place.',
       'Processes that match how your business actually operates.',
       'A system you own, that can evolve as your business does.',
     ],
@@ -55,7 +55,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'How is custom software different from buying a ready-made tool?', a: 'A ready-made tool is built for thousands of different businesses at once, so it has to generalize. Custom software is built for your business specifically, so it fits your process instead of forcing you to adapt to it.' },
-      { q: 'Is custom software only for large businesses?', a: 'No — many of the businesses that benefit most from custom software are small and mid-sized teams that have outgrown spreadsheets and generic tools but don’t need enterprise-scale systems.' },
+      { q: 'Is custom software only for large businesses?', a: 'No. Many of the businesses that benefit most from custom software are small and mid-sized teams that have outgrown spreadsheets and generic tools but don’t need enterprise-scale systems.' },
       { q: 'Can you integrate with the tools we already use?', a: 'Yes, custom software is often built specifically to connect your existing tools together through APIs, removing duplicate data entry between systems.' },
     ],
     related: ['web-application-development', 'business-automation', 'crm-erp-solutions'],
@@ -63,8 +63,7 @@ export const services: Service[] = [
   {
     slug: 'website-development',
     category: 'Software Development',
-    icon: 'Globe',
-    image: 'images/services/website-development.png',
+    object: 'web',
     title: 'Website Development',
     shortDescription: 'Fast, modern, mobile-first websites designed to convert visitors into customers.',
     metaDescription:
@@ -72,7 +71,7 @@ export const services: Service[] = [
     heroHeadline: 'A website that works as hard as you do.',
     intro: [
       'Your website is often the first real interaction someone has with your business. A slow, outdated, or confusing site quietly turns potential customers away before they ever reach out.',
-      'I build modern, fast-loading, mobile-first websites designed around a clear goal: turning visitors into inquiries.',
+      'We build modern, fast-loading, mobile-first websites designed around a clear goal: turning visitors into inquiries.',
     ],
     problems: [
       'Your website takes too long to load, especially on mobile.',
@@ -97,25 +96,24 @@ export const services: Service[] = [
       'Support: monitoring and updates after launch.',
     ],
     faqs: [
-      { q: 'Will my website work well on mobile?', a: 'Yes — every website I build is designed mobile-first, since most visitors arrive from a phone, and is tested across common device sizes.' },
-      { q: 'Can I update the content myself later?', a: 'Yes, my builds are structured so routine content updates don’t require a developer for every change.' },
-      { q: 'Do you also handle SEO for the website?', a: 'I build every site with strong on-page SEO foundations by default, and offer ongoing digital marketing and SEO support as a separate service for businesses that want continued growth.' },
+      { q: 'Will my website work well on mobile?', a: 'Yes. Every website we build is designed mobile-first, since most visitors arrive from a phone, and is tested across common device sizes.' },
+      { q: 'Can I update the content myself later?', a: 'Yes, our builds are structured so routine content updates don’t require a developer for every change.' },
+      { q: 'Do you also handle SEO for the website?', a: 'We build every site with strong on-page SEO foundations by default, and offer ongoing digital marketing and SEO support as a separate service for businesses that want continued growth.' },
     ],
     related: ['web-application-development', 'ui-ux-design', 'digital-marketing'],
   },
   {
     slug: 'web-application-development',
     category: 'Software Development',
-    icon: 'LayoutGrid',
-    image: 'images/services/web-application-development.png',
+    object: 'webapp',
     title: 'Web Application Development',
     shortDescription: 'Interactive web applications and portals that power real business operations.',
     metaDescription:
       'Web application development services building dashboards, portals and interactive business tools for businesses in Jaipur, across India, and internationally.',
     heroHeadline: 'Beyond a website: tools your business runs on.',
     intro: [
-      'Some businesses need more than a website — they need an interactive tool: a client portal, an internal dashboard, a booking system, or a data-driven application your team relies on daily.',
-      'I build web applications that are reliable, fast, and genuinely usable by the people who touch them every day.',
+      'Some businesses need more than a website. They need an interactive tool: a client portal, an internal dashboard, a booking system, or a data-driven application your team relies on daily.',
+      'We build web applications that are reliable, fast, and genuinely usable by the people who touch them every day.',
     ],
     problems: [
       'Your team manages critical processes through spreadsheets and email.',
@@ -140,25 +138,24 @@ export const services: Service[] = [
       'Support & growth: iterating as your operations evolve.',
     ],
     faqs: [
-      { q: 'What’s the difference between a website and a web application?', a: 'A website mainly presents information; a web application lets users log in, interact with data, and perform tasks — like a dashboard, booking system, or client portal.' },
-      { q: 'Can multiple user types (admin, staff, client) use the same application?', a: 'Yes, I design role-based access so each type of user sees only what’s relevant to them.' },
-      { q: 'Can this replace our spreadsheets?', a: 'In most cases, yes — a well-designed web application removes the manual copy-paste and version-control problems that come with spreadsheet-based processes.' },
+      { q: 'What’s the difference between a website and a web application?', a: 'A website mainly presents information; a web application lets users log in, interact with data, and perform tasks, like a dashboard, booking system, or client portal.' },
+      { q: 'Can multiple user types (admin, staff, client) use the same application?', a: 'Yes, we design role-based access so each type of user sees only what’s relevant to them.' },
+      { q: 'Can this replace our spreadsheets?', a: 'In most cases, yes. A well-designed web application removes the manual copy-paste and version-control problems that come with spreadsheet-based processes.' },
     ],
     related: ['custom-software-development', 'saas-development', 'business-automation'],
   },
   {
     slug: 'mobile-application-development',
     category: 'Software Development',
-    icon: 'Smartphone',
-    image: 'images/services/mobile-application-development.png',
+    object: 'mobile',
     title: 'Mobile Application Development',
     shortDescription: 'Mobile apps that put your business directly in your customers’ hands.',
     metaDescription:
       'Freelance mobile application developer building Android and iOS-ready apps for businesses in Jaipur, India, and international clients.',
     heroHeadline: 'Put your business in your customers’ pockets.',
     intro: [
-      'A mobile app creates a direct, always-available channel to your customers — for ordering, booking, support, or engagement — without depending on a browser.',
-      'I design and build mobile applications focused on simplicity: fast to use, easy to navigate, and built around the one or two things your users actually need to do.',
+      'A mobile app creates a direct, always-available channel to your customers for ordering, booking, support or engagement, without depending on a browser.',
+      'We design and build mobile applications focused on simplicity: fast to use, easy to navigate, and built around the one or two things your users actually need to do.',
     ],
     problems: [
       'Customers want a faster, app-based way to interact with your business.',
@@ -183,25 +180,24 @@ export const services: Service[] = [
       'Launch & support: release preparation and ongoing updates.',
     ],
     faqs: [
-      { q: 'Do you build for both Android and iOS?', a: 'Yes, I scope each project to determine the right approach — including cross-platform options — based on your audience and budget.' },
-      { q: 'How long does it take to build a mobile app?', a: 'Timelines vary with scope and complexity; I provide a realistic estimate after the discovery phase, once requirements are clear.' },
-      { q: 'Can the app connect to our existing website or software?', a: 'Yes, I commonly build apps that integrate with an existing website, custom software, or third-party APIs.' },
+      { q: 'Do you build for both Android and iOS?', a: 'Yes, we scope each project to determine the right approach, including cross-platform options, based on your audience and budget.' },
+      { q: 'How long does it take to build a mobile app?', a: 'Timelines vary with scope and complexity; we provide a realistic estimate after the discovery phase, once requirements are clear.' },
+      { q: 'Can the app connect to our existing website or software?', a: 'Yes, we commonly build apps that integrate with an existing website, custom software, or third-party APIs.' },
     ],
     related: ['web-application-development', 'saas-development', 'ui-ux-design'],
   },
   {
     slug: 'saas-development',
     category: 'Software Development',
-    icon: 'Cloud',
-    image: 'images/services/saas-development.png',
+    object: 'saas',
     title: 'SaaS Development',
     shortDescription: 'From SaaS idea to a scalable, subscription-ready product.',
     metaDescription:
       'Freelance SaaS developer building scalable subscription-based software products for startups and businesses across India and internationally.',
     heroHeadline: 'From SaaS idea to scalable product.',
     intro: [
-      'Building a SaaS product is different from building a one-off website or app — it needs to handle multiple customers, subscriptions, and scale from day one.',
-      'I help founders and businesses turn a SaaS idea into a structured, scalable product, built with the right foundations from the start.',
+      'Building a SaaS product is different from building a one-off website or app. It needs to handle multiple customers, subscriptions, and scale from day one.',
+      'We help founders and businesses turn a SaaS idea into a structured, scalable product, built with the right foundations from the start.',
     ],
     problems: [
       'You have a SaaS idea but aren’t sure how to structure it technically.',
@@ -227,16 +223,15 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'What is multi-tenant architecture, and do I need it?', a: 'It means one application serves many customers securely, with each customer’s data kept separate. Most SaaS products need this from the start to scale properly.' },
-      { q: 'Can you help define my MVP scope?', a: 'Yes — the discovery phase is specifically about narrowing your idea down to the smallest version that proves its value to real users.' },
-      { q: 'Do you handle subscription billing integration?', a: 'Yes, I design and integrate subscription and billing logic based on your pricing model and preferred payment provider.' },
+      { q: 'Can you help define my MVP scope?', a: 'Yes. The discovery phase is specifically about narrowing your idea down to the smallest version that proves its value to real users.' },
+      { q: 'Do you handle subscription billing integration?', a: 'Yes, we design and integrate subscription and billing logic based on your pricing model and preferred payment provider.' },
     ],
     related: ['web-application-development', 'custom-software-development', 'crm-erp-solutions'],
   },
   {
     slug: 'crm-erp-solutions',
     category: 'Software Development',
-    icon: 'Database',
-    image: 'images/services/crm-erp-solutions.png',
+    object: 'people',
     title: 'CRM and ERP Solutions',
     shortDescription: 'Custom CRM and ERP systems built around your sales and operations process.',
     metaDescription:
@@ -244,7 +239,7 @@ export const services: Service[] = [
     heroHeadline: 'One system for your customers, operations, and data.',
     intro: [
       'Generic CRM and ERP software often forces your team to adapt to someone else’s idea of a sales pipeline or inventory process. A custom system does the opposite.',
-      'I build CRM and ERP solutions mapped directly to your sales stages, inventory logic, and reporting needs.',
+      'We build CRM and ERP solutions mapped directly to your sales stages, inventory logic, and reporting needs.',
     ],
     problems: [
       'Your sales pipeline doesn’t match any CRM template you’ve tried.',
@@ -270,24 +265,23 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'Why build a custom CRM instead of using an existing one?', a: 'Existing CRMs work well for standard sales processes; a custom CRM is worth it when your process, data, or reporting needs don’t fit a generic template.' },
-      { q: 'Can this connect to our existing accounting or inventory tools?', a: 'Yes, I commonly integrate custom CRM/ERP systems with existing accounting, inventory, or communication tools through APIs.' },
-      { q: 'Is this suitable for a small business, or only larger businesses?', a: 'It depends on your process complexity more than your size — some small businesses with complex sales or inventory logic benefit significantly.' },
+      { q: 'Can this connect to our existing accounting or inventory tools?', a: 'Yes, we commonly integrate custom CRM/ERP systems with existing accounting, inventory, or communication tools through APIs.' },
+      { q: 'Is this suitable for a small business, or only larger businesses?', a: 'It depends on your process complexity more than your size. Some small businesses with complex sales or inventory logic benefit significantly.' },
     ],
     related: ['business-automation', 'custom-software-development', 'web-application-development'],
   },
   {
     slug: 'business-automation',
     category: 'Software Development',
-    icon: 'Workflow',
-    image: 'images/services/business-automation.png',
+    object: 'automation',
     title: 'Business Process Automation',
     shortDescription: 'Automating the repetitive work that’s quietly costing your team time.',
     metaDescription:
       'Business process automation services helping businesses in Jaipur, India, and internationally reduce manual work through custom automation and integrations.',
     heroHeadline: 'Automate the busywork. Focus on the business.',
     intro: [
-      'Most businesses have at least one process that’s still manual simply because no one has had time to fix it — repetitive data entry, manual notifications, or re-typing the same information across tools.',
-      'I identify and automate these processes, freeing up real hours for your team every week.',
+      'Most businesses have at least one process that’s still manual simply because no one has had time to fix it: repetitive data entry, manual notifications, or re-typing the same information across tools.',
+      'We identify and automate these processes, freeing up real hours for your team every week.',
     ],
     problems: [
       'Your team manually moves data between two or more systems.',
@@ -312,7 +306,7 @@ export const services: Service[] = [
       'Support: refining automations as your processes change.',
     ],
     faqs: [
-      { q: 'How do I know which processes are worth automating?', a: 'I start with an audit of your current workflows to identify which repetitive tasks consume the most time or cause the most errors, and prioritize those first.' },
+      { q: 'How do I know which processes are worth automating?', a: 'We start with an audit of your current workflows to identify which repetitive tasks consume the most time or cause the most errors, and prioritize those first.' },
       { q: 'Will automation replace our team?', a: 'The goal is to remove repetitive manual work so your team can focus on higher-value tasks, not to replace the people doing the work.' },
       { q: 'Can you automate across tools we already use?', a: 'Yes, in most cases automation is built specifically to connect and act across your existing tools via their APIs.' },
     ],
@@ -321,16 +315,15 @@ export const services: Service[] = [
   {
     slug: 'ui-ux-design',
     category: 'Software Development',
-    icon: 'PenTool',
-    image: 'images/services/ui-ux-design.png',
+    object: 'design',
     title: 'UI/UX Design',
     shortDescription: 'Interfaces designed to be clear, usable, and genuinely easy to navigate.',
     metaDescription:
-      'UI/UX design services for websites, web applications, and mobile apps — serving businesses in Jaipur, across India, and international clients.',
+      'UI/UX design services for websites, web applications, and mobile apps, serving businesses in Jaipur, across India, and international clients.',
     heroHeadline: 'Design that makes your product easier to use.',
     intro: [
-      'Good design isn’t about decoration — it’s about removing friction between what a user wants to do and how they do it.',
-      'I design interfaces for websites, applications, and products with a clear focus on usability, accessibility, and conversion.',
+      'Good design isn’t about decoration. It’s about removing friction between what a user wants to do and how they do it.',
+      'We design interfaces for websites, applications, and products with a clear focus on usability, accessibility, and conversion.',
     ],
     problems: [
       'Users get confused or drop off at key steps in your product.',
@@ -355,25 +348,24 @@ export const services: Service[] = [
       'Handoff: structured design files ready for development.',
     ],
     faqs: [
-      { q: 'Do you design for existing products, or only new ones?', a: 'Both — I regularly redesign specific flows or screens within an existing product, not only full new builds.' },
+      { q: 'Do you design for existing products, or only new ones?', a: 'Both. We regularly redesign specific flows or screens within an existing product, not only full new builds.' },
       { q: 'Will the design work well on both desktop and mobile?', a: 'Yes, every design is built with responsive behavior in mind from the wireframe stage onward.' },
-      { q: 'Can you design and also develop the final product?', a: 'Yes, UI/UX design is often paired with my website, web application, or mobile development services for a single, consistent delivery.' },
+      { q: 'Can you design and also develop the final product?', a: 'Yes, UI/UX design is often paired with our website, web application, or mobile development services for a single, consistent delivery.' },
     ],
     related: ['website-development', 'web-application-development', 'mobile-application-development'],
   },
   {
     slug: 'digital-marketing',
     category: 'Digital Marketing',
-    icon: 'TrendingUp',
-    image: 'images/services/digital-marketing.png',
+    object: 'marketing',
     title: 'Digital Marketing',
     shortDescription: 'A clear, strategic approach to growing your visibility online.',
     metaDescription:
       'Freelance digital marketer in Jaipur offering SEO, social media, and online growth strategy for businesses across India and internationally.',
     heroHeadline: 'Strategy-first digital marketing, not just posting.',
     intro: [
-      'Digital marketing without a strategy is just noise. I start by understanding your business goals, then build a plan that connects SEO, content, and advertising toward those goals.',
-      'Whether you’re starting from zero or need to fix an inconsistent approach, I build a plan designed around measurable outcomes.',
+      'Digital marketing without a strategy is just noise. We start by understanding your business goals, then build a plan that connects SEO, content, and advertising toward those goals.',
+      'Whether you’re starting from zero or need to fix an inconsistent approach, we build a plan designed around measurable outcomes.',
     ],
     problems: [
       'Your online presence feels inconsistent or reactive.',
@@ -398,24 +390,23 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'How is this different from just posting on social media myself?', a: 'A strategic approach ties every post, ad, or page to a specific business goal and measures what’s working, instead of posting without a clear plan.' },
-      { q: 'Do you work with businesses outside Jaipur?', a: 'Yes, while I’m based in Jaipur, I work with businesses across India and with international clients.' },
-      { q: 'Can you guarantee specific results like rankings or follower counts?', a: 'No one can ethically guarantee specific rankings or follower counts; I focus on strategy, consistency, and measurable progress toward your goals.' },
+      { q: 'Do you work with businesses outside Jaipur?', a: 'Yes, while we’re based in Jaipur, we work with businesses across India and with international clients.' },
+      { q: 'Can you guarantee specific results like rankings or follower counts?', a: 'No one can ethically guarantee specific rankings or follower counts; we focus on strategy, consistency, and measurable progress toward your goals.' },
     ],
     related: ['social-media-marketing', 'instagram-marketing', 'facebook-marketing'],
   },
   {
     slug: 'social-media-marketing',
     category: 'Digital Marketing',
-    icon: 'Share2',
-    image: 'images/services/social-media-marketing.png',
+    object: 'social',
     title: 'Social Media Marketing',
     shortDescription: 'Consistent, on-brand social media management and content.',
     metaDescription:
-      'Social media marketing and management services for businesses in Jaipur, across India, and internationally — content, strategy, and consistency.',
+      'Social media marketing and management services for businesses in Jaipur, across India, and internationally: content, strategy and consistency.',
     heroHeadline: 'A social presence that actually represents your business.',
     intro: [
-      'Consistent, well-planned social media builds familiarity and trust over time — but it only works if someone is actually planning it, not posting at random.',
-      'I manage content planning, creation, and posting so your social presence stays consistent without taking up your own time.',
+      'Consistent, well-planned social media builds familiarity and trust over time, but it only works if someone is actually planning it, not posting at random.',
+      'We manage content planning, creation, and posting so your social presence stays consistent without taking up your own time.',
     ],
     problems: [
       'Your social accounts are inconsistent or inactive for long stretches.',
@@ -440,24 +431,23 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'Which platforms do you manage?', a: 'Most commonly Instagram and Facebook, with other platforms considered based on where your audience actually is.' },
-      { q: 'Do I need to supply photos or video myself?', a: 'Not necessarily — I can work with what you provide, or help plan and create content from scratch depending on your package.' },
-      { q: 'How involved do I need to be day-to-day?', a: 'As little or as much as you’d like; most clients review and approve a monthly content plan, and I handle execution.' },
+      { q: 'Do I need to supply photos or video myself?', a: 'Not necessarily. We can work with what you provide, or help plan and create content from scratch depending on your package.' },
+      { q: 'How involved do I need to be day-to-day?', a: 'As little or as much as you’d like; most clients review and approve a monthly content plan, and we handle execution.' },
     ],
     related: ['instagram-marketing', 'facebook-marketing', 'digital-marketing'],
   },
   {
     slug: 'instagram-marketing',
     category: 'Digital Marketing',
-    icon: 'Instagram',
-    image: 'images/services/instagram-marketing.png',
+    object: 'camera',
     title: 'Instagram Marketing',
     shortDescription: 'Strategic Instagram content built for visibility and genuine engagement.',
     metaDescription:
       'Instagram marketing services including content strategy, carousels, reels, and growth planning for businesses in Jaipur, India, and internationally.',
     heroHeadline: 'Instagram content with a strategy behind it.',
     intro: [
-      'Instagram rewards consistency and genuine value — not just frequency. I build a content strategy around your business pillars, then create carousels, static posts, and reels designed to actually engage your audience.',
-      'From content calendars to captions, hashtags, and reel scripts, I handle the planning so you can focus on your business.',
+      'Instagram rewards consistency and genuine value, not just frequency. We build a content strategy around your business pillars, then create carousels, static posts, and reels designed to actually engage your audience.',
+      'From content calendars to captions, hashtags, and reel scripts, we handle the planning so you can focus on your business.',
     ],
     problems: [
       'Your Instagram posting is inconsistent or has gone quiet.',
@@ -481,8 +471,8 @@ export const services: Service[] = [
       'Review: tracking engagement and refining the approach monthly.',
     ],
     faqs: [
-      { q: 'Do you create the visuals, or just the captions and strategy?', a: 'I can handle strategy, captions, and scripts, and coordinate visual creation depending on your package and available assets.' },
-      { q: 'How often should we be posting?', a: 'It depends on your goals and capacity; I help define a realistic, sustainable cadence rather than an arbitrary daily quota.' },
+      { q: 'Do you create the visuals, or just the captions and strategy?', a: 'We can handle strategy, captions, and scripts, and coordinate visual creation depending on your package and available assets.' },
+      { q: 'How often should we be posting?', a: 'It depends on your goals and capacity; we help define a realistic, sustainable cadence rather than an arbitrary daily quota.' },
       { q: 'Can you help with Instagram ads too?', a: 'Yes, Instagram advertising can be planned alongside organic content as part of a broader social media advertising strategy.' },
     ],
     related: ['social-media-marketing', 'facebook-marketing', 'digital-marketing'],
@@ -490,16 +480,15 @@ export const services: Service[] = [
   {
     slug: 'facebook-marketing',
     category: 'Digital Marketing',
-    icon: 'ThumbsUp',
-    image: 'images/services/facebook-marketing.png',
+    object: 'target',
     title: 'Facebook Marketing',
     shortDescription: 'Facebook content and advertising built around real business goals.',
     metaDescription:
-      'Facebook marketing and advertising services for businesses in Jaipur, across India, and internationally — content, community, and targeted campaigns.',
+      'Facebook marketing and advertising services for businesses in Jaipur, across India, and internationally: content, community and targeted campaigns.',
     heroHeadline: 'Facebook, used with a purpose.',
     intro: [
       'Facebook remains a strong channel for local businesses, community building, and targeted advertising, when it’s used with a clear strategy rather than as an afterthought.',
-      'I manage content and advertising on Facebook with the same strategic approach I apply across every channel.',
+      'We manage content and advertising on Facebook with the same strategic approach we apply across every channel.',
     ],
     problems: [
       'Your Facebook page is outdated or inconsistently managed.',

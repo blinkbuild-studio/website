@@ -6,7 +6,7 @@ export function Process() {
     <section className="bg-[var(--color-bg-dark)] py-20 sm:py-28">
       <Container className="grid gap-x-16 lg:grid-cols-[1fr_1.7fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading dark title="From idea to launch" description="Six steps, from the first conversation to support after launch." />
+          <SectionHeading dark title="From idea to launch" description="Six steps, so you always know what comes next." />
         </div>
         <ol>
           {processSteps.map((step, i) => (

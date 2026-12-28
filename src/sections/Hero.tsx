@@ -13,10 +13,10 @@ export function Hero() {
             3D websites, apps, CRM and business software for growing companies, plus the marketing that brings customers to them.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button to="/contact/" variant="primary" dark>
-              Start your project
+            <Button to="/plan/" className="h-13 !px-7 !text-base">
+              Plan your project
             </Button>
-            <Button href="#work" variant="secondary" dark>
+            <Button href="#work" variant="secondary" className="h-13 !px-7 !text-base">
               Try the live demos
             </Button>
           </div>
