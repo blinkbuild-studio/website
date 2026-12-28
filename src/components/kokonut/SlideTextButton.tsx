@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
+import { Link } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 
 /**
@@ -46,6 +47,15 @@ export function SlideTextButton({ hoverText, children, onClick, href, className,
     'group relative inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors duration-200',
     className
   )
+
+  // Internal routes go through the router so the /website/ base path is included.
+  if (href?.startsWith('/')) {
+    return (
+      <Link to={href} onClick={onClick} className={classes} data-slide-text-button="true">
+        {content}
+      </Link>
+    )
+  }
 
   if (href) {
     return (
