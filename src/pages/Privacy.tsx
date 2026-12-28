@@ -7,7 +7,7 @@ export default function Privacy() {
     <>
       <Seo
         title="Privacy Policy"
-        description="Privacy Policy for BIGCREATER65 — how we collect, use, and protect information submitted through our website."
+        description="Privacy Policy for blinkbuild.studio — how we collect, use, and protect information submitted through our website."
         path="/privacy-policy/"
       />
       <section className="bg-[var(--color-bg)] py-20 sm:py-28">

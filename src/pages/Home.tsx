@@ -16,8 +16,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="BIGCREATER65 | Software Development & Digital Marketing in Jaipur"
-        description="BIGCREATER65 builds custom software, modern websites and digital products, and runs strategic digital marketing for businesses in Jaipur, across India, and internationally."
+        title="blinkbuild.studio | Software Development & Digital Marketing in Jaipur"
+        description="blinkbuild.studio builds custom software, modern websites and digital products, and runs strategic digital marketing for businesses in Jaipur, across India, and internationally."
         path="/"
         jsonLd={[organizationJsonLd(), websiteJsonLd(), faqJsonLd(homeFaqs)]}
       />

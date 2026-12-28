@@ -10,7 +10,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact Us"
-        description="Get in touch with BIGCREATER65 to discuss a software development or digital marketing project. Based in Jaipur, serving clients across India and internationally."
+        description="Get in touch with blinkbuild.studio to discuss a software development or digital marketing project. Based in Jaipur, serving clients across India and internationally."
         path="/contact/"
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact Us', path: '/contact/' }])]}
       />

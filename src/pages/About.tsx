@@ -9,17 +9,17 @@ export default function About() {
     <>
       <Seo
         title="About Me"
-        description="BIGCREATER65 is a Jaipur-based freelance software developer and digital marketer helping businesses across India and internationally build custom software and stronger online visibility."
+        description="blinkbuild.studio is a Jaipur-based freelance software developer and digital marketer helping businesses across India and internationally build custom software and stronger online visibility."
         path="/about/"
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About Me', path: '/about/' }])]}
       />
 
       <section className="bg-[var(--color-bg)] py-20 sm:py-28">
         <Container className="max-w-3xl">
-          <SectionHeading eyebrow="About BIGCREATER65" title="An independent technology and digital growth partner, based in Jaipur." />
+          <SectionHeading eyebrow="About blinkbuild.studio" title="An independent technology and digital growth partner, based in Jaipur." />
           <div className="space-y-5 text-base leading-relaxed text-[var(--color-muted)]">
             <p>
-              BIGCREATER65 is how I work as a freelance software developer and digital marketer &mdash; built around
+              blinkbuild.studio is how I work as a freelance software developer and digital marketer &mdash; built around
               a simple idea: businesses grow faster when their technology and their online presence actually work
               together.
             </p>

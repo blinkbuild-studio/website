@@ -111,9 +111,9 @@ let count = 0
 const staticPages = [
   {
     path: '/about/',
-    title: 'About BIGCREATER65',
-    description: 'Learn about BIGCREATER65 — a Jaipur-based software engineering and digital marketing studio serving businesses across India and globally.',
-    h1: 'About BIGCREATER65',
+    title: 'About blinkbuild.studio',
+    description: 'Learn about blinkbuild.studio — a Jaipur-based software engineering and digital marketing studio serving businesses across India and globally.',
+    h1: 'About blinkbuild.studio',
   },
   {
     path: '/services/',
@@ -124,14 +124,14 @@ const staticPages = [
   {
     path: '/portfolio/',
     title: 'Interactive Portfolio & Live Demos',
-    description: 'Explore live interactive demos across CRM SaaS, e-commerce, healthcare, real estate, hospitality, and e-learning built by BIGCREATER65.',
+    description: 'Explore live interactive demos across CRM SaaS, e-commerce, healthcare, real estate, hospitality, and e-learning built by blinkbuild.studio.',
     h1: 'Interactive Portfolio & Live Demos',
   },
   {
     path: '/contact/',
-    title: 'Contact BIGCREATER65',
-    description: 'Start a conversation with BIGCREATER65 about your custom software, website development, or digital marketing project.',
-    h1: 'Contact BIGCREATER65',
+    title: 'Contact blinkbuild.studio',
+    description: 'Start a conversation with blinkbuild.studio about your custom software, website development, or digital marketing project.',
+    h1: 'Contact blinkbuild.studio',
   },
   {
     path: '/website-development-company-jaipur/',
@@ -142,13 +142,13 @@ const staticPages = [
   {
     path: '/privacy-policy/',
     title: 'Privacy Policy',
-    description: 'Privacy policy for BIGCREATER65.',
+    description: 'Privacy policy for blinkbuild.studio.',
     h1: 'Privacy Policy',
   },
   {
     path: '/terms-and-conditions/',
     title: 'Terms & Conditions',
-    description: 'Terms and conditions for BIGCREATER65.',
+    description: 'Terms and conditions for blinkbuild.studio.',
     h1: 'Terms & Conditions',
   },
 ]

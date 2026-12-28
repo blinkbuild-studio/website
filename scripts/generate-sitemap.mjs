@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { services } from '../src/data/services.ts'
 import { projects } from '../src/data/projects.ts'
 
-const SITE_URL = 'https://bigcreater65-studio.github.io/website'
+const SITE_URL = 'https://blinkbuild-studio.github.io/website'
 const blogIndexPath = fileURLToPath(new URL('../public/data/blog-index.json', import.meta.url))
 const blogIndex = JSON.parse(readFileSync(blogIndexPath, 'utf-8'))
 

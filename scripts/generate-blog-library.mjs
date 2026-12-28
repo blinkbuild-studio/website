@@ -224,8 +224,8 @@ const enrichedAuthoredPosts = authoredPosts.map((post) => {
         a: `Begin with a focused 1-page scope targeting your single biggest bottleneck, launch a clean Phase 1 in 2–4 weeks, and refine based on real user and conversion metrics.`,
       },
       {
-        q: `Can BIGCREATER65 handle both the technical build and ongoing SEO or marketing?`,
-        a: `Yes. BIGCREATER65 unites custom software engineering, website development, and practical digital marketing under one roof for businesses in Jaipur, across India, and internationally.`,
+        q: `Can blinkbuild.studio handle both the technical build and ongoing SEO or marketing?`,
+        a: `Yes. blinkbuild.studio unites custom software engineering, website development, and practical digital marketing under one roof for businesses in Jaipur, across India, and internationally.`,
       },
     )
   }
@@ -314,9 +314,9 @@ for (let aIdx = 0; aIdx < ANGLES.length; aIdx++) {
         ],
       },
       {
-        heading: `6. How BIGCREATER65 Partners With ${ind.name}`,
+        heading: `6. How blinkbuild.studio Partners With ${ind.name}`,
         paragraphs: [
-          `Founded by a Software Engineer in Jaipur, Rajasthan and serving clients across India and internationally, BIGCREATER65 brings custom software development and practical digital marketing together under one roof.`,
+          `Founded by a Software Engineer in Jaipur, Rajasthan and serving clients across India and internationally, blinkbuild.studio brings custom software development and practical digital marketing together under one roof.`,
           `Whether your ${ind.name.toLowerCase()} team needs a fast pre-rendered website, a custom CRM or admin dashboard, WhatsApp and API automation, or structured Local SEO and Instagram growth, we work in transparent weekly milestones with full code and asset ownership.`,
         ],
       },
@@ -335,7 +335,7 @@ for (let aIdx = 0; aIdx < ANGLES.length; aIdx++) {
       excerpt,
       metaDescription,
       date: isoDate,
-      author: 'BIGCREATER65 Team',
+      author: 'blinkbuild.studio Team',
       category: angle.cat,
       tags: [...angle.tags, ind.name.split(' ')[0]],
       readTime: estimateReadTime(sections),
@@ -508,7 +508,7 @@ for (const post of allPosts) {
   const titleLines = wrapTitle(post.title, 22)
   const tagText = post.tags.slice(0, 2).map((t) => `#${t.replace(/\s+/g, '')}`).join('   ')
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${esc(post.title)}"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070D1B"/><stop offset="55%" stop-color="#0C1930"/><stop offset="100%" stop-color="#091326"/></linearGradient><radialGradient id="glow1" cx="78%" cy="35%" r="48%"><stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.34"/><stop offset="100%" stop-color="${pal.glow}" stop-opacity="0"/></radialGradient><linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.a}"/><stop offset="100%" stop-color="${pal.b}"/></linearGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#glow1)"/><rect x="0" y="0" width="1200" height="6" fill="url(#gradAccent)"/><rect x="72" y="88" width="${Math.max(175, post.category.length * 11 + 48)}" height="40" rx="20" fill="${pal.a}" fill-opacity="0.18" stroke="${pal.pill}" stroke-opacity="0.55" stroke-width="1.5"/><text x="96" y="114" fill="${pal.pill}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700" letter-spacing="0.8">${esc(post.category.toUpperCase())}</text>${titleLines.map((line, idx) => `<text x="72" y="${214 + idx * 60}" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="46" font-weight="800">${esc(line)}</text>`).join('')}<rect x="72" y="420" width="84" height="5" rx="2.5" fill="url(#gradAccent)"/><text x="72" y="466" fill="#94A3B8" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="500">${esc(tagText)}</text><text x="72" y="556" fill="#E2E8F0" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">BIGCREATER65</text><text x="256" y="556" fill="#64748B" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="500">·  ${esc(post.readTime)}</text>${renderScene(scene, pal)}</svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${esc(post.title)}"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070D1B"/><stop offset="55%" stop-color="#0C1930"/><stop offset="100%" stop-color="#091326"/></linearGradient><radialGradient id="glow1" cx="78%" cy="35%" r="48%"><stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.34"/><stop offset="100%" stop-color="${pal.glow}" stop-opacity="0"/></radialGradient><linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.a}"/><stop offset="100%" stop-color="${pal.b}"/></linearGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#glow1)"/><rect x="0" y="0" width="1200" height="6" fill="url(#gradAccent)"/><rect x="72" y="88" width="${Math.max(175, post.category.length * 11 + 48)}" height="40" rx="20" fill="${pal.a}" fill-opacity="0.18" stroke="${pal.pill}" stroke-opacity="0.55" stroke-width="1.5"/><text x="96" y="114" fill="${pal.pill}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700" letter-spacing="0.8">${esc(post.category.toUpperCase())}</text>${titleLines.map((line, idx) => `<text x="72" y="${214 + idx * 60}" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="46" font-weight="800">${esc(line)}</text>`).join('')}<rect x="72" y="420" width="84" height="5" rx="2.5" fill="url(#gradAccent)"/><text x="72" y="466" fill="#94A3B8" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="500">${esc(tagText)}</text><text x="72" y="556" fill="#E2E8F0" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">blinkbuild.studio</text><text x="280" y="556" fill="#64748B" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="500">·  ${esc(post.readTime)}</text>${renderScene(scene, pal)}</svg>`
   writeFileSync(`${imgDir}/${post.slug}.svg`, svg, 'utf-8')
 }
 

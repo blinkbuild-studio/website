@@ -1,6 +1,6 @@
-# BIGCREATER65 Website
+# blinkbuild.studio Website
 
-A software development & digital marketing marketing website for BIGCREATER65, built with React, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion, and GSAP. Deployed as a fully static site on GitHub Pages.
+A software development & digital marketing marketing website for blinkbuild.studio, built with React, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion, and GSAP. Deployed as a fully static site on GitHub Pages.
 
 ## Stack
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-The dev server prints a local URL (typically `http://localhost:5173/bigcreater65/` — note the `/bigcreater65/` base path, which matches production).
+The dev server prints a local URL (typically `http://localhost:5173/website/` — note the `/website/` base path, which matches production).
 
 ## Production build
 
@@ -56,7 +56,7 @@ Search the codebase for `TODO` / `YOUR_` to find every placeholder. In particula
 - Social links beyond Instagram, if/when available.
 
 Also replace:
-- `public/favicon.svg` with a real BIGCREATER65 mark (currently the Vite template placeholder).
+- `public/favicon.svg` with a real blinkbuild.studio mark (currently the Vite template placeholder).
 - The demonstration projects in `src/data/content.ts` (`portfolio` array, marked `isDemo: true`) with real case studies once client projects are available and approved for sharing.
 - The (currently unused) `src/sections/Testimonials.tsx` component can be wired into `src/pages/Home.tsx` once you have real client testimonials — no fake reviews have been added.
 
@@ -69,19 +69,19 @@ This repo is deployed via GitHub Actions (`.github/workflows/deploy.yml`), which
 1. Go to **Settings → Pages**.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
 3. Push to `main` (or re-run the workflow from the **Actions** tab) — the site will be published at:
-   `https://abhishek-sain.github.io/bigcreater65/`
+   `https://blinkbuild-studio.github.io/website/`
 
 If you later deploy under a different repo name or a custom domain, update:
 - `base` in `vite.config.ts`
 - `basename` in `src/main.tsx`
 - `SITE_URL` in `scripts/generate-sitemap.mjs` and `site.url` in `src/data/site.ts`
 - `public/robots.txt`'s `Sitemap:` line
-- `pathSegmentsToKeep` in `public/404.html` (set to `0` if using a custom domain at the root, since there's no `/bigcreater65/` path segment to skip)
+- `pathSegmentsToKeep` in `public/404.html` (set to `0` if using a custom domain at the root, since there's no `/website/` path segment to skip)
 - Add a `public/CNAME` file containing the custom domain
 
 ## Google Search Console / Bing Webmaster Tools / Analytics
 
-1. **Google Search Console**: add a property for `https://abhishek-sain.github.io/bigcreater65/` (or your custom domain), verify ownership via the HTML tag or DNS method Search Console provides, then submit `sitemap.xml` under **Sitemaps**.
+1. **Google Search Console**: add a property for `https://blinkbuild-studio.github.io/website/` (or your custom domain), verify ownership via the HTML tag or DNS method Search Console provides, then submit `sitemap.xml` under **Sitemaps**.
 2. **Indexing**: use **URL Inspection** in Search Console to check whether individual pages are indexed — a live, deployed site is not automatically indexed by Google; indexing happens over time after submission and crawling.
 3. **Bing Webmaster Tools**: add the same site at [bing.com/webmasters](https://www.bing.com/webmasters) (it can also import a verified Search Console property) and submit the same sitemap URL.
 4. **Google Analytics 4**: once you have a GA4 Measurement ID, add the standard `gtag.js` snippet to `index.html`'s `<head>` (not included by default, to avoid loading analytics before you've actually created a property).

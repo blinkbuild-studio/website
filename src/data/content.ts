@@ -61,7 +61,7 @@ export const whyChooseUs = [
 ]
 
 export const homeFaqs = [
-  { q: 'What services does BIGCREATER65 provide?', a: 'I provide custom software development, website and web application development, mobile app development, SaaS development, CRM/ERP solutions, business automation, UI/UX design, and digital marketing services including social media, Instagram, and Facebook marketing.' },
+  { q: 'What services does blinkbuild.studio provide?', a: 'I provide custom software development, website and web application development, mobile app development, SaaS development, CRM/ERP solutions, business automation, UI/UX design, and digital marketing services including social media, Instagram, and Facebook marketing.' },
   { q: 'Do you develop custom websites?', a: 'Yes, website development is one of my core services — from marketing sites to more complex, conversion-focused business websites.' },
   { q: 'Can you build business software?', a: 'Yes, I design and build custom software, internal tools, and automation systems tailored to your specific business processes.' },
   { q: 'Do you provide digital marketing in Jaipur?', a: 'Yes, I’m based in Jaipur and provide digital marketing, social media management, and advertising services for Jaipur-based businesses as well as clients across India.' },

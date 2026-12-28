@@ -48,7 +48,7 @@ export function Header() {
           onClick={() => setMobileOpen(false)}
         >
           <Logo />
-          BIG<span className="text-gradient">CREATER65</span>
+          <span>blinkbuild<span className="text-gradient">.studio</span></span>
         </NavLink>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">

@@ -9,7 +9,7 @@ export default function ServicesHub() {
     <>
       <Seo
         title="Our Services"
-        description="Explore BIGCREATER65's full range of software development and digital marketing services for businesses in Jaipur, across India, and internationally."
+        description="Explore blinkbuild.studio's full range of software development and digital marketing services for businesses in Jaipur, across India, and internationally."
         path="/services/"
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])]}
       />

@@ -23,7 +23,7 @@ export function Footer() {
           <div className="col-span-2">
             <p className={cn('flex items-center gap-2.5 text-lg font-bold', isHome ? 'text-[var(--color-ink-dark)]' : 'text-slate-900')}>
               <Logo />
-              BIG<span className="text-gradient">CREATER65</span>
+              <span>blinkbuild<span className="text-gradient">.studio</span></span>
             </p>
             <p className={cn('mt-4 max-w-sm text-sm leading-relaxed', isHome ? 'text-[var(--color-muted-dark)]' : 'text-[var(--color-muted)]')}>
               {site.description}
@@ -59,7 +59,7 @@ export function Footer() {
                 href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with BIGCREATER65 on WhatsApp"
+                aria-label="Chat with blinkbuild.studio on WhatsApp"
                 className={cn(
                   'flex h-10 w-10 items-center justify-center rounded-full',
                   isHome
@@ -73,7 +73,7 @@ export function Footer() {
                 href={site.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="BIGCREATER65 on Instagram"
+                aria-label="blinkbuild.studio on Instagram"
                 className={cn(
                   'flex h-10 w-10 items-center justify-center rounded-full',
                   isHome
@@ -132,7 +132,7 @@ export function Footer() {
           )}
         >
           <p className={cn('text-xs', isHome ? 'text-[var(--color-muted-dark)]' : 'text-[var(--color-muted)]')}>
-            &copy; {year} BIGCREATER65. Based in Jaipur, India &mdash; serving clients across India and internationally.
+            &copy; {year} blinkbuild.studio. Based in Jaipur, India &mdash; serving clients across India and internationally.
           </p>
           <div className="flex gap-6">
             {footerLinks.legal.map((l) => (

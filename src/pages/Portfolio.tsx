@@ -17,7 +17,7 @@ export default function Portfolio() {
     <>
       <Seo
         title="Portfolio"
-        description="Explore interactive demonstrations of the digital experiences and business solutions BIGCREATER65 can build for your company — live, working concept projects."
+        description="Explore interactive demonstrations of the digital experiences and business solutions blinkbuild.studio can build for your company — live, working concept projects."
         path="/portfolio/"
         image={projects[0].image}
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio/' }])]}

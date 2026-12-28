@@ -7,7 +7,7 @@ export default function Terms() {
     <>
       <Seo
         title="Terms and Conditions"
-        description="Terms and Conditions for using the BIGCREATER65 website and inquiring about our services."
+        description="Terms and Conditions for using the blinkbuild.studio website and inquiring about our services."
         path="/terms-and-conditions/"
       />
       <section className="bg-[var(--color-bg)] py-20 sm:py-28">

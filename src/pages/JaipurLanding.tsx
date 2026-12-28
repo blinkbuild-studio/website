@@ -28,7 +28,7 @@ export default function JaipurLanding() {
     <>
       <Seo
         title="Website Development &amp; Digital Marketing Company in Jaipur"
-        description="BIGCREATER65 is a website development and digital marketing company in Jaipur, Rajasthan, helping local businesses build modern websites, custom software, and digital marketing strategies."
+        description="blinkbuild.studio is a website development and digital marketing company in Jaipur, Rajasthan, helping local businesses build modern websites, custom software, and digital marketing strategies."
         path="/website-development-company-jaipur/"
         jsonLd={[
           organizationJsonLd(),

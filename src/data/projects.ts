@@ -34,7 +34,7 @@ export const projects: Project[] = [
     description:
       'NOVA STORE is a concept e-commerce storefront built to demonstrate what a modern, conversion-focused online store can feel like — searchable and filterable products, a detailed product view with a working add-to-cart flow, a persistent wishlist, and a demo checkout that ends in an order confirmation screen.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/ecommerce-store/',
+    liveUrl: 'https://blinkbuild-studio.github.io/ecommerce-store/',
     image: 'images/projects/ecommerce-store.webp',
     mobileImage: 'images/projects/ecommerce-store-mobile.webp',
     problem: 'Many retail businesses need an online store that feels fast and premium, not a generic template that looks like every other storefront.',
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     description:
       'THE URBAN PLATE is a concept restaurant website built around the things that actually matter for a restaurant online: a menu people can browse by category, a gallery that sets the mood, and a reservation form with real validation — including rejecting past dates.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/restaurant-website/',
+    liveUrl: 'https://blinkbuild-studio.github.io/restaurant-website/',
     image: 'images/projects/restaurant-website.webp',
     mobileImage: 'images/projects/restaurant-website-mobile.webp',
     problem: 'Restaurants often have a website that’s little more than a static menu PDF, with no real way for a visitor to take the next step.',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     description:
       'ESTATE PRIME is a concept real estate platform demonstrating a searchable, filterable property listings experience — by city, property type, and price range — plus a property detail view and a working inquiry form.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/real-estate-platform/',
+    liveUrl: 'https://blinkbuild-studio.github.io/real-estate-platform/',
     image: 'images/projects/real-estate-platform.webp',
     mobileImage: 'images/projects/real-estate-platform-mobile.webp',
     problem: 'Real estate businesses need visitors to narrow down listings quickly — a simple list of properties with no search or filtering just frustrates buyers.',
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     description:
       'FLOWCRM is a concept CRM and business management dashboard — the kind of internal tool we build for businesses managing leads, contacts, and day-to-day operations. It includes a full dashboard with KPIs and a chart, add/edit/delete on leads and contacts, a kanban-style sales pipeline, task management, and an activity log, all persisted in the browser.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/crm-saas/',
+    liveUrl: 'https://blinkbuild-studio.github.io/crm-saas/',
     image: 'images/projects/crm-saas.webp',
     mobileImage: 'images/projects/crm-saas-mobile.webp',
     problem: 'Growing businesses often manage leads and tasks across spreadsheets and chat threads, losing visibility into what’s actually happening in their sales process.',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     description:
       'LEARNHUB is a concept learning management platform — a browsable course catalog across design, development, business, and marketing, with a working enrollment flow and a lesson-by-lesson progress tracker saved to a personal "My Learning" dashboard.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/learning-platform/',
+    liveUrl: 'https://blinkbuild-studio.github.io/learning-platform/',
     image: 'images/projects/learning-platform.webp',
     mobileImage: 'images/projects/learning-platform-mobile.webp',
     problem: 'Education and coaching businesses need more than a static course list — students expect to track their own progress and pick up where they left off.',
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     description:
       'MEDICARE PLUS is a concept clinic website showing how a healthcare provider can present services and doctors clearly, while giving visitors a straightforward, validated way to request an appointment — without collecting or storing any real medical information.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/healthcare-website/',
+    liveUrl: 'https://blinkbuild-studio.github.io/healthcare-website/',
     image: 'images/projects/healthcare-website.webp',
     mobileImage: 'images/projects/healthcare-website-mobile.webp',
     problem: 'Clinics need a website that builds trust quickly — clear services, real doctor profiles, and an easy way to request an appointment — without the complexity (or liability) of handling real patient data online.',
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     description:
       'STOCKFLOW ERP is an advanced multi-tab warehouse and order operations suite built for wholesale, retail, and e-commerce teams. It includes inventory valuation analytics by category, a full SKU directory with Add/Delete modals and bin tracking, one-click bulk PO restocking for low-stock items, a 3-stage Order Kanban (New → Packed → Dispatched) that auto-deducts stock on new orders, a live activity audit log, and CSV export — all persisted in browser storage.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/website/demos/inventory-order-portal/',
+    liveUrl: 'https://blinkbuild-studio.github.io/website/demos/inventory-order-portal/',
     image: 'images/projects/inventory-order-portal.png',
     mobileImage: 'images/projects/inventory-order-portal-mobile.png',
     problem: 'Wholesale and retail teams tracking stock on spreadsheets frequently oversell out-of-stock SKUs or lose track of which orders have been packed and dispatched.',
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     description:
       'VELVET & CO. STUDIO is an advanced appointment booking platform for salons, spas, and wellness studios. Clients can choose rated specialists, combine multiple treatments into a single session with automatic duration and price totals, apply live promo codes (WELCOME15 / GLOW500), select validated future dates and time slots, and view or cancel their saved bookings in a persistent "My Bookings" drawer.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/website/demos/salon-booking-platform/',
+    liveUrl: 'https://blinkbuild-studio.github.io/website/demos/salon-booking-platform/',
     image: 'images/projects/salon-booking-platform.png',
     mobileImage: 'images/projects/salon-booking-platform-mobile.png',
     problem: 'Salons and spas lose bookings when customers have to call during busy hours just to check service prices, combo durations, or open time slots.',
@@ -224,7 +224,7 @@ export const projects: Project[] = [
     description:
       'BILLCRAFT PRO is a comprehensive B2B GST invoicing and billing web app for agencies, consultants, and Indian SMEs. It features a 3-tab workspace (Invoices Ledger, Live Invoice Builder & Print-Ready Preview, and Client Billing Summary), supports unlimited line items, automatic CGST+SGST vs IGST tax splits across all GST slabs (0%–28%), discounts, status cycling (Paid/Pending/Overdue), invoice duplication, printable PDF layout, and CSV ledger export.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/website/demos/invoice-billing-saas/',
+    liveUrl: 'https://blinkbuild-studio.github.io/website/demos/invoice-billing-saas/',
     image: 'images/projects/invoice-billing-saas.png',
     mobileImage: 'images/projects/invoice-billing-saas-mobile.png',
     problem: 'Small businesses and agencies waste hours manually formatting Word/Excel invoices, calculating GST splits, and chasing overdue payments without clear receivables visibility.',
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     description:
       'HAVELI ROYALE JAIPUR is an advanced direct-booking website for boutique hotels and heritage resorts in Jaipur and Rajasthan. Guests can filter suites by amenities (Heritage View, Balcony, Private Pool, All Meals), add curated Jaipur experiences (airport chauffeur, rooftop candlelight dinner, Amer Fort private guide, couple spa), apply direct promo code ROYAL10, see exact check-in/check-out night counts and hotel GST slabs (12%/18%), and manage saved reservations with concierge notes.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://bigcreater65-studio.github.io/website/demos/hotel-resort-website/',
+    liveUrl: 'https://blinkbuild-studio.github.io/website/demos/hotel-resort-website/',
     image: 'images/projects/hotel-resort-website.png',
     mobileImage: 'images/projects/hotel-resort-website-mobile.png',
     problem: 'Boutique hotels lose 15–25% of revenue to OTA commissions because their own websites lack a live stay calculator, upsell experiences, and easy direct booking.',

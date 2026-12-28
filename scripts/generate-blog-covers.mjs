@@ -1,5 +1,5 @@
 // Generates 50 topic-tailored, retina-sharp 1200x630 editorial SVG cover images
-// in public/images/blog/<slug>.svg matching BIGCREATER65's dark SaaS aesthetic.
+// in public/images/blog/<slug>.svg matching blinkbuild.studio's dark SaaS aesthetic.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { blogPosts } from '../src/data/blog.ts'
@@ -369,8 +369,8 @@ for (const post of blogPosts) {
   <text x="72" y="466" fill="#94A3B8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500">${esc(tagText)}</text>
 
   <!-- Brand Footer -->
-  <text x="72" y="556" fill="#E2E8F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">BIGCREATER65</text>
-  <text x="256" y="556" fill="#64748B" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="500">·  ${esc(post.readTime)}</text>
+  <text x="72" y="556" fill="#E2E8F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">blinkbuild.studio</text>
+  <text x="280" y="556" fill="#64748B" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="500">·  ${esc(post.readTime)}</text>
 
   <!-- Right Topic Illustration -->
   ${renderScene(scene, pal)}

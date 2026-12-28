@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bigcreater65-studio.github.io/website/sitemap.xml
+Sitemap: https://blinkbuild-studio.github.io/website/sitemap.xml

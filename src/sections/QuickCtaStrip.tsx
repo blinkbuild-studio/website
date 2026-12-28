@@ -15,7 +15,7 @@ const items: { question: string; buttonLabel: string; to?: string; href?: string
   {
     question: 'Want More Customers Through Digital Marketing?',
     buttonLabel: 'Discuss on WhatsApp',
-    href: whatsappHref('Hi! I’d like to discuss a digital marketing project with BIGCREATER65.'),
+    href: whatsappHref('Hi! I’d like to discuss a digital marketing project with blinkbuild.studio.'),
   },
 ]
 
