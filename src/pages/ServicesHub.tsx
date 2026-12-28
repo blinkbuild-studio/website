@@ -22,7 +22,7 @@ export default function ServicesHub() {
             description="Whichever stage your business is at, we offer the software and marketing support to help it move forward."
           />
 
-          <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+          <h2 className="mb-6 text-sm font-semibold text-[var(--color-muted)]">
             Software Development
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -35,7 +35,7 @@ export default function ServicesHub() {
             handled as part of the relevant service above rather than as standalone offerings.
           </p>
 
-          <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+          <h2 className="mb-6 text-sm font-semibold text-[var(--color-muted)]">
             Digital Marketing
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

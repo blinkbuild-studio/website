@@ -7,68 +7,86 @@
   <link rel="icon" type="image/png" href="../../favicon-32.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
-    .demo-bar { background: #0f172a; color: #e2e8f0; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 20; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f3f6fe; color: #0b1240; line-height: 1.5; }
+    .demo-bar { background: #0b1240; color: #d9e0f4; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #9dbafa; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #d9e0f4; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 20; }
     .logo { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .logo-badge { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .logo-badge { background: linear-gradient(135deg, #124bd6, #5d14b8); color: #fff; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
     .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-tab { border: 1px solid transparent; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; }
-    .nav-tab.active { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .nav-tab { border: 1px solid transparent; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #4a5278; cursor: pointer; }
+    .nav-tab.active { background: #edf2fe; color: #0e3bab; border-color: #bccffb; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 64px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
-    .kpi-l { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.7px; }
+    .kpi { background: #fff; border: 1px solid #d9e0f4; border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .kpi-l { font-size: 12px; font-weight: 800; color: #4a5278;  }
     .kpi-v { font-size: 28px; font-weight: 900; margin-top: 6px; }
-    .kpi-s { font-size: 12px; color: #64748b; margin-top: 2px; }
-    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px; }
+    .kpi-s { font-size: 12px; color: #4a5278; margin-top: 2px; }
+    .panel { background: #fff; border: 1px solid #d9e0f4; border-radius: 18px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px; }
     .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     .panel-head h2 { font-size: 17px; font-weight: 800; }
     .btn { border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary { background: #2563eb; color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
-    .btn-soft:hover { background: #e2e8f0; }
+    .btn-primary { background: #124bd6; color: #fff; }
+    .btn-primary:hover { background: #0e3bab; }
+    .btn-soft { background: #e9eefc; color: #0b1240; border: 1px solid #d9e0f4; }
+    .btn-soft:hover { background: #d9e0f4; }
     .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    input, select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 13px; font-size: 14px; background: #fff; color: #0f172a; }
+    input, select { border: 1px solid #b9c5ec; border-radius: 10px; padding: 9px 13px; font-size: 14px; background: #fff; color: #0b1240; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th { text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
-    td { padding: 13px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    th { text-align: left; font-size: 12px; font-weight: 800; text-transform: uppercase; color: #4a5278; padding: 10px 12px; border-bottom: 1px solid #d9e0f4; }
+    td { padding: 13px 12px; border-bottom: 1px solid #e9eefc; vertical-align: middle; }
     tr.low-row { background: #fef2f2; }
-    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; display: inline-block; }
+    .badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; display: inline-block; }
     .b-ok { background: #dcfce7; color: #15803d; }
     .b-low { background: #fee2e2; color: #b91c1c; }
-    .b-new { background: #dbeafe; color: #1d4ed8; }
-    .b-pack { background: #cffafe; color: #0e7490; }
+    .b-new { background: #dbeafe; color: #0e3bab; }
+    .b-pack { background: #ece4fb; color: #5d14b8; }
     .b-done { background: #dcfce7; color: #15803d; }
     .kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 860px) { .kanban { grid-template-columns: 1fr; } }
-    .k-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; min-height: 320px; }
-    .k-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+    .k-col { background: #f3f6fe; border: 1px solid #d9e0f4; border-radius: 16px; padding: 16px; min-height: 320px; }
+    .k-card { background: #fff; border: 1px solid #d9e0f4; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
     .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
     @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal { background: #fff; border-radius: 20px; padding: 26px; width: 100%; max-width: 480px; box-shadow: 0 24px 60px rgba(15,23,42,0.25); }
-    .modal label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 12px 0 4px; }
+    .modal label { display: block; font-size: 12px; font-weight: 700; color: #4a5278; margin: 12px 0 4px; }
     .modal input, .modal select { width: 100%; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .muted { color: #64748b; font-size: 13px; }
+    .muted { color: #4a5278; font-size: 13px; }
     .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
-    .bar-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2563eb, #06b6d4); }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; z-index: 60; box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+    .bar-track { flex: 1; height: 12px; background: #d9e0f4; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #124bd6, #5d14b8); }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0b1240; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; z-index: 60; box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+
+    @font-face { font-family: 'Red Hat Display'; src: url('../../fonts/display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: 'Red Hat Text'; src: url('../../fonts/text.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+    body { font-family: 'Red Hat Text', system-ui, sans-serif; }
+    h1, h2, h3, .brand, .logo { font-family: 'Red Hat Display', system-ui, sans-serif; letter-spacing: -0.02em; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid #5d14b8; outline-offset: 2px; }
+    .bb-hero { background: #0b1240; color: #fff; border-radius: 28px; margin-bottom: 26px; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; overflow: hidden; }
+    .bb-hero.light { background: #e4ebfd; color: #0b1240; }
+    .bb-copy { padding: 40px 0 40px 40px; }
+    .bb-hero h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+    .bb-hero p { margin-top: 14px; font-size: 17px; max-width: 480px; opacity: 0.8; }
+    .bb-perk { display: inline-block; margin-top: 20px; font-weight: 700; font-size: 15px; background: #fff; color: #0b1240; border-radius: 99px; padding: 10px 18px; }
+    .bb-stage { position: relative; height: 250px; }
+    .bb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 760px) { .bb-hero { grid-template-columns: 1fr; } .bb-copy { padding: 28px 24px 0; } .bb-stage { height: 270px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @media print { .bb-hero { display: none !important; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Advanced Interactive Concept Demo by <strong>blinkbuild.studio</strong> — Multi-Module Warehouse &amp; Order ERP</span>
+    <span>Interactive demo by <strong>blinkbuild.studio</strong> — Multi-Module Warehouse &amp; Order ERP</span>
     <a href="https://blinkbuild-studio.github.io/website/portfolio/inventory-order-portal/">← Back to blinkbuild.studio</a> <a href="mailto:bigcreater65@gmail.com">bigcreater65@gmail.com</a>
   </div>
   <header>
-    <div class="logo"><span><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild.studio</span></div>
+    <div class="logo"><span><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild<span style="color:#5d14b8">.studio</span></span></div>
     <nav class="nav-tabs" id="navTabs"></nav>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-soft" onclick="openOrderModal()">+ New Order</button>
@@ -78,6 +96,14 @@
   </header>
 
   <main class="wrap">
+    <section class="bb-hero light">
+      <div class="bb-copy">
+        <h1>Know what is in stock, right now.</h1>
+        <p>Track every item, reorder what is running low and follow orders to delivery.</p>
+      </div>
+      <div class="bb-stage" data-object="inventory"><img src="../../images/3d/inventory.webp" alt="" width="800" height="720" /></div>
+    </section>
+
     <section class="kpis" id="kpis"></section>
     <div id="viewRoot"></div>
   </main>
@@ -277,8 +303,8 @@
       document.getElementById('kpis').innerHTML = `
         <div class="kpi"><div class="kpi-l">Inventory Valuation</div><div class="kpi-v">₹${(totalVal/100000).toFixed(2)}L</div><div class="kpi-s">${skus.reduce((a,b)=>a+b.stock,0)} total units across ${skus.length} SKUs</div></div>
         <div class="kpi"><div class="kpi-l">Low-Stock Alerts</div><div class="kpi-v" style="color:${lowList.length ? '#dc2626' : '#16a34a'}">${lowList.length}</div><div class="kpi-s">${lowList.length ? 'Needs immediate PO' : 'All bins healthy'}</div></div>
-        <div class="kpi"><div class="kpi-l">Order Pipeline Value</div><div class="kpi-v" style="color:#2563eb">₹${orderVal.toLocaleString('en-IN')}</div><div class="kpi-s">${pendingOrd} active · ${orders.length - pendingOrd} dispatched</div></div>
-        <div class="kpi"><div class="kpi-l">Fill Rate</div><div class="kpi-v" style="color:#0891b2">${Math.round(((skus.length - lowList.length) / Math.max(1, skus.length)) * 100)}%</div><div class="kpi-s">Warehouse readiness score</div></div>
+        <div class="kpi"><div class="kpi-l">Order Pipeline Value</div><div class="kpi-v" style="color:#124bd6">₹${orderVal.toLocaleString('en-IN')}</div><div class="kpi-s">${pendingOrd} active · ${orders.length - pendingOrd} dispatched</div></div>
+        <div class="kpi"><div class="kpi-l">Fill Rate</div><div class="kpi-v" style="color:#5d14b8">${Math.round(((skus.length - lowList.length) / Math.max(1, skus.length)) * 100)}%</div><div class="kpi-s">Warehouse readiness score</div></div>
       `;
 
       const root = document.getElementById('viewRoot');
@@ -296,7 +322,7 @@
                   <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v/maxCat)*100)}%"></div></div>
                   <span style="width:95px;text-align:right;">₹${v.toLocaleString('en-IN')}</span>
                 </div>`).join('')}
-              <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+              <div style="margin-top:24px;padding-top:16px;border-top:1px solid #d9e0f4;display:flex;justify-content:space-between;align-items:center;">
                 <span class="muted">All changes auto-save in your browser.</span>
                 <button class="btn btn-soft" onclick="resetDemo()">Reset Demo Data</button>
               </div>
@@ -386,11 +412,18 @@
         root.innerHTML = `
           <div class="panel">
             <div class="panel-head"><h2>Warehouse Activity Audit Log</h2><span class="muted">Real-time record of every action</span></div>
-            ${logs.map(l => `<div style="padding:12px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:12px;font-size:14px;"><span>${l.msg}</span><span class="muted" style="white-space:nowrap;">${l.time}</span></div>`).join('')}
+            ${logs.map(l => `<div style="padding:12px 0;border-bottom:1px solid #e9eefc;display:flex;justify-content:space-between;gap:12px;font-size:14px;"><span>${l.msg}</span><span class="muted" style="white-space:nowrap;">${l.time}</span></div>`).join('')}
           </div>`;
       }
     }
     render();
+  </script>
+  <script type="module">
+    // Swap the still picture for the live 3D object once it is ready.
+    const stage = document.querySelector('.bb-stage')
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('../brand3d.js').then(({ mount }) => mount(stage, stage.dataset.object, { onReady: () => { stage.querySelector('img').style.visibility = 'hidden' } })).catch(() => {})
+    }
   </script>
 </body>
 </html>

@@ -1,29 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@font-face { font-family: 'Red Hat Display'; src: url('/fonts/display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Red Hat Text'; src: url('/fonts/text.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
 @theme {
-  /* Brand color system — White Theme */
+  /* blinkbuild.studio colors, taken from the logo */
+  --color-navy: #0b1240;
+  --color-blue: #124bd6;
+  --color-cyan: #5d14b8;
+  --color-ink: #0b1240;
+  --color-muted: #4a5278;
   --color-bg: #ffffff;
-  --color-bg-secondary: #f8fafc;
+  --color-bg-secondary: #f1f4fd;
   --color-card: #ffffff;
-  --color-blue: #2563eb;
-  --color-cyan: #0891b2;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-light: #f1f5f9;
+  --color-light: #f1f4fd;
 
-  /* Brand color system — Dark Theme (Premium Redesign Phase 1) */
-  --color-bg-dark: #060814;
-  --color-bg-secondary-dark: #0A0D1C;
-  --color-card-dark: #10142A;
-  --color-ink-dark: #F4F6FB;
-  --color-muted-dark: #8891AC;
-  --color-border-dark: #1E2440;
-  --color-blue-dark: #3B6CFF;
-  --color-cyan-dark: #22D3EE;
+  /* Home page sections. The names keep their old "-dark" ending; the values are light. */
+  --color-bg-dark: #ffffff;
+  --color-bg-secondary-dark: #eaeffc;
+  --color-card-dark: #ffffff;
+  --color-ink-dark: #0b1240;
+  --color-muted-dark: #4a5278;
+  --color-border-dark: #d5dcf3;
+  --color-blue-dark: #124bd6;
+  --color-cyan-dark: #5d14b8;
 
-  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* Tailwind scales mapped to the brand, so every page picks it up */
+  --color-blue-50: #edf2fe;
+  --color-blue-100: #dbe5fd;
+  --color-blue-200: #bccffb;
+  --color-blue-300: #8fb0f7;
+  --color-blue-400: #4f80ee;
+  --color-blue-500: #2b62e3;
+  --color-blue-600: #124bd6;
+  --color-blue-700: #0e3bab;
+  --color-cyan-500: #5d14b8;
+  --color-purple-600: #5d14b8;
+  --color-slate-900: #0b1240;
+  --color-slate-700: #333b63;
+  --color-slate-600: #4a5278;
+  --color-slate-200: #d9e0f4;
+  --color-slate-50: #f5f7fe;
+
+  --font-heading: 'Red Hat Display', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -59,7 +80,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   a {

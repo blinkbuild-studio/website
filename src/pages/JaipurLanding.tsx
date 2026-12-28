@@ -53,7 +53,7 @@ export default function JaipurLanding() {
 
       <section className="section-light py-16 sm:py-20">
         <Container>
-          <h2 className="text-xl font-bold text-[#0b1324]">Jaipur businesses we work with</h2>
+          <h2 className="text-xl font-bold text-[#0b1240]">Jaipur businesses we work with</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {industries.map((i) => (
               <div key={i} className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">

@@ -1,43 +1,37 @@
+import { Link } from 'react-router-dom'
 import { Container, SectionHeading } from '../components/ui'
-import { ServiceCard } from '../components/ServiceCard'
-import { softwareServices, marketingServices } from '../data/services'
-import { useScrollReveal } from '../animations/useScrollReveal'
+import { softwareServices, marketingServices, type Service } from '../data/services'
+
+function ServiceList({ title, services }: { title: string; services: Service[] }) {
+  return (
+    <div>
+      <h3 className="text-2xl font-extrabold tracking-tight text-[var(--color-ink-dark)]">{title}</h3>
+      <ul className="mt-6 border-t border-[var(--color-border-dark)]">
+        {services.map((s) => (
+          <li key={s.slug} className="border-b border-[var(--color-border-dark)]">
+            <Link to={`/${s.slug}/`} className="group block py-5">
+              <span className="text-lg font-bold text-[var(--color-ink-dark)] transition-colors group-hover:text-[var(--color-blue-dark)]">{s.title}</span>
+              <span className="mt-1 block max-w-[56ch] text-[15px] leading-relaxed text-[var(--color-muted-dark)]">{s.shortDescription}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export function ServicesSection() {
-  const ref = useScrollReveal<HTMLDivElement>()
-
   return (
     <section id="services" className="bg-[var(--color-bg-dark)] py-20 sm:py-28">
       <Container>
         <SectionHeading
           dark
-          eyebrow="What We Do"
-          title="Technology and digital solutions built around your business."
-          description="Two disciplines, one goal: giving your business the software and visibility it needs to grow."
+          title="Software to run the business. Marketing to grow it."
+          description="Hire us for one piece or for both sides together."
         />
-
-        <div ref={ref}>
-          <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted-dark)]">
-            Software Development
-          </h3>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {softwareServices.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
-            ))}
-          </div>
-          <p className="mb-14 mt-5 text-sm text-[var(--color-muted-dark)]">
-            Also included across these projects: API integrations, admin dashboards, and database management —
-            handled as part of the relevant service above rather than as standalone offerings.
-          </p>
-
-          <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted-dark)]">
-            Digital Marketing
-          </h3>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {marketingServices.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
-            ))}
-          </div>
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+          <ServiceList title="Websites and software" services={softwareServices} />
+          <ServiceList title="Digital marketing" services={marketingServices} />
         </div>
       </Container>
     </section>

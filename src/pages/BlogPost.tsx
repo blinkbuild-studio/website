@@ -131,7 +131,7 @@ export default function BlogPost() {
 
           {tocItems.length >= 3 && (
             <nav aria-label="Table of contents" className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">In This Guide</p>
+              <p className="text-xs font-semibold text-blue-600">In This Guide</p>
               <ol className="mt-3 space-y-1.5 text-sm text-slate-600">
                 {tocItems.map((item) => (
                   <li key={item.id}>

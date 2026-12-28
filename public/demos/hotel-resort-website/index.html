@@ -7,45 +7,63 @@
   <link rel="icon" type="image/png" href="../../favicon-32.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #fffbf5; color: #1f2937; line-height: 1.5; }
-    .demo-bar { background: #1e293b; color: #f8fafc; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .demo-bar a { color: #fbbf24; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #f3e8d2; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #78350f; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f3f6fe; color: #0b1240; line-height: 1.5; }
+    .demo-bar { background: #0b1240; color: #f3f6fe; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #9dbafa; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #d9e0f4; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #0b1240; }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
-    .hero-box { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); color: #fff; border-radius: 24px; padding: 38px 34px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .hero-box { background: linear-gradient(135deg, #0b1240 0%, #124bd6 100%); color: #fff; border-radius: 24px; padding: 38px 34px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
     .hero-box h1 { font-size: 36px; font-weight: 800; line-height: 1.15; }
     .grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 26px; align-items: start; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .pill { border: 1px solid #e5d5b7; background: #fff; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; color: #78350f; }
-    .pill.active { background: #78350f; color: #fff; border-color: #78350f; }
-    .room { background: #fff; border: 1.5px solid #f3e8d2; border-radius: 18px; padding: 20px; margin-bottom: 14px; cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
-    .room.selected { border-color: #b45309; background: #fffbeb; box-shadow: 0 8px 20px rgba(180,83,9,0.1); }
-    .addon { background: #fff; border: 1.5px solid #f3e8d2; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .addon.active { border-color: #b45309; background: #fffbeb; }
+    .pill { border: 1px solid #b9c5ec; background: #fff; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; color: #0b1240; }
+    .pill.active { background: #0b1240; color: #fff; border-color: #0b1240; }
+    .room { background: #fff; border: 1.5px solid #d9e0f4; border-radius: 18px; padding: 20px; margin-bottom: 14px; cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .room.selected { border-color: #124bd6; background: #edf2fe; box-shadow: 0 8px 20px rgba(180,83,9,0.1); }
+    .addon { background: #fff; border: 1.5px solid #d9e0f4; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .addon.active { border-color: #124bd6; background: #edf2fe; }
     .addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     @media (max-width: 640px) { .addon-grid { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid #f3e8d2; border-radius: 20px; padding: 24px; box-shadow: 0 14px 32px rgba(120,53,15,0.08); position: sticky; top: 82px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; color: #4b5563; text-transform: uppercase; letter-spacing: 0.5px; }
-    input, select { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+    .card { background: #fff; border: 1px solid #d9e0f4; border-radius: 20px; padding: 24px; box-shadow: 0 14px 32px rgba(120,53,15,0.08); position: sticky; top: 82px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; color: #4a5278;  }
+    input, select { width: 100%; border: 1px solid #b9c5ec; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .summary { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; }
+    .summary { background: #edf2fe; border: 1px solid #bccffb; border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; }
     .s-line { display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .btn { width: 100%; margin-top: 14px; background: #78350f; color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .btn:hover { background: #92400e; }
-    .btn-sm { border: 1px solid #e5d5b7; background: #fff; color: #78350f; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .tag { font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; display: inline-block; margin: 4px 4px 0 0; }
-    .muted { color: #6b7280; font-size: 13px; }
+    .btn { width: 100%; margin-top: 14px; background: #0b1240; color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn:hover { background: #0e3bab; }
+    .btn-sm { border: 1px solid #b9c5ec; background: #fff; color: #0b1240; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tag { font-size: 12px; font-weight: 700; background: #e4ebfd; color: #0e3bab; padding: 3px 9px; border-radius: 99px; display: inline-block; margin: 4px 4px 0 0; }
+    .muted { color: #4a5278; font-size: 13px; }
+
+    @font-face { font-family: 'Red Hat Display'; src: url('../../fonts/display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: 'Red Hat Text'; src: url('../../fonts/text.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+    body { font-family: 'Red Hat Text', system-ui, sans-serif; }
+    h1, h2, h3, .brand, .logo { font-family: 'Red Hat Display', system-ui, sans-serif; letter-spacing: -0.02em; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid #5d14b8; outline-offset: 2px; }
+    .bb-hero { background: #0b1240; color: #fff; border-radius: 28px; margin-bottom: 26px; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; overflow: hidden; }
+    .bb-hero.light { background: #e4ebfd; color: #0b1240; }
+    .bb-copy { padding: 40px 0 40px 40px; }
+    .bb-hero h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+    .bb-hero p { margin-top: 14px; font-size: 17px; max-width: 480px; opacity: 0.8; }
+    .bb-perk { display: inline-block; margin-top: 20px; font-weight: 700; font-size: 15px; background: #fff; color: #0b1240; border-radius: 99px; padding: 10px 18px; }
+    .bb-stage { position: relative; height: 400px; }
+    .bb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 760px) { .bb-hero { grid-template-columns: 1fr; } .bb-copy { padding: 28px 24px 0; } .bb-stage { height: 270px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @media print { .bb-hero { display: none !important; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Advanced Interactive Concept Demo by <strong>blinkbuild.studio</strong> — Heritage Hotel Direct Booking &amp; Concierge</span>
+    <span>Interactive demo by <strong>blinkbuild.studio</strong> — Heritage Hotel Direct Booking &amp; Concierge</span>
     <a href="https://blinkbuild-studio.github.io/website/portfolio/hotel-resort-website/">← Back to blinkbuild.studio</a> <a href="mailto:bigcreater65@gmail.com">bigcreater65@gmail.com</a>
   </div>
   <header>
-    <div class="brand" style="letter-spacing:0"><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild.studio</div>
+    <div class="brand" style="letter-spacing:0"><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild<span style="color:#5d14b8">.studio</span></div>
     <div style="display:flex;gap:10px;align-items:center;">
       <span class="muted">Direct Code: <strong>ROYAL10</strong> (10% Off)</span>
       <button class="btn-sm" onclick="toggleRes()">My Stays (<span id="resCount">0</span>)</button>
@@ -53,16 +71,13 @@
   </header>
 
   <main class="wrap">
-    <section class="hero-box">
-      <div>
-        <h1>Heritage Architecture.<br/>Commission-Free Direct Stays.</h1>
-        <p style="margin-top:10px;opacity:0.92;max-width:560px;">Compare heritage suites, add curated Jaipur experiences, calculate exact GST-inclusive stay totals, and book directly.</p>
+    <section class="bb-hero ">
+      <div class="bb-copy">
+        <h1>Stay in a haveli. Book it direct.</h1>
+        <p>Compare heritage suites, add Jaipur experiences and see the full price with GST before you book.</p>
+        <span class="bb-perk">Save 18% vs OTAs, breakfast included</span>
       </div>
-      <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:18px 22px;text-align:center;">
-        <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#fde68a;">DIRECT BOOKING PERK</div>
-        <div style="font-size:24px;font-weight:900;margin-top:4px;">Save 18% vs OTAs</div>
-        <div style="font-size:12px;opacity:0.9;">+ Complimentary Breakfast</div>
-      </div>
+      <div class="bb-stage" data-object="hotel"><img src="../../images/3d/hotel.webp" alt="" width="800" height="720" /></div>
     </section>
 
     <div class="grid">
@@ -82,7 +97,7 @@
 
       <aside class="card">
         <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">Direct Stay Calculator</h2>
-        <div id="selRoom" style="font-size:14px;color:#78350f;font-weight:700;"></div>
+        <div id="selRoom" style="font-size:14px;color:#0b1240;font-weight:700;"></div>
 
         <div class="row2">
           <div><label>Check-In</label><input id="cin" type="date" onchange="render()" /></div>
@@ -210,7 +225,7 @@
             <div>${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
           </div>
           <div style="text-align:right;flex-shrink:0;">
-            <div style="font-size:22px;font-weight:900;color:#78350f;">₹${r.rate.toLocaleString('en-IN')}</div>
+            <div style="font-size:22px;font-weight:900;color:#0b1240;">₹${r.rate.toLocaleString('en-IN')}</div>
             <div class="muted">per night</div>
           </div>
         </div>`).join('');
@@ -219,7 +234,7 @@
         const on = selAddons.includes(a.id);
         return `<div class="addon ${on?'active':''}" onclick="toggleAddon('${a.id}')">
           <div><div style="font-weight:700;font-size:14px;">${a.name}</div><div class="muted">+₹${a.price.toLocaleString('en-IN')}</div></div>
-          <strong style="color:#b45309;">${on ? '✓' : '+'}</strong>
+          <strong style="color:#124bd6;">${on ? '✓' : '+'}</strong>
         </div>`;
       }).join('');
 
@@ -230,12 +245,12 @@
         ${c.disc ? `<div class="s-line" style="color:#15803d;"><span>Direct Promo (ROYAL10)</span><strong>−₹${c.disc.toLocaleString('en-IN')}</strong></div>` : ''}
         ${c.addonSub ? `<div class="s-line"><span>Curated Experiences</span><strong>₹${c.addonSub.toLocaleString('en-IN')}</strong></div>` : ''}
         <div class="s-line"><span>Hotel GST (${c.gstRate}%)</span><span>₹${c.gst.toLocaleString('en-IN')}</span></div>
-        <div class="s-line" style="border-top:1px solid #fcd34d;padding-top:8px;margin-top:6px;font-size:17px;color:#78350f;">
+        <div class="s-line" style="border-top:1px solid #fcd34d;padding-top:8px;margin-top:6px;font-size:17px;color:#0b1240;">
           <strong>Grand Total</strong><strong>₹${c.total.toLocaleString('en-IN')}</strong>
         </div>`;
 
       document.getElementById('resList').innerHTML = reservations.map(r => `
-        <div style="background:#fff;border:1px solid #f3e8d2;border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:13px;">
+        <div style="background:#fff;border:1px solid #d9e0f4;border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:13px;">
           <div style="display:flex;justify-content:space-between;"><strong>${r.ref} · ${r.name}</strong><strong style="color:${r.status==='Confirmed'?'#15803d':'#dc2626'}">${r.status}</strong></div>
           <div class="muted" style="margin-top:3px;">${r.room} (${r.nights} nights, ${r.cin} → ${r.cout}) · Concierge: ${r.req}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
@@ -245,6 +260,13 @@
         </div>`).join('');
     }
     render();
+  </script>
+  <script type="module">
+    // Swap the still picture for the live 3D object once it is ready.
+    const stage = document.querySelector('.bb-stage')
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('../brand3d.js').then(({ mount }) => mount(stage, stage.dataset.object, { onReady: () => { stage.querySelector('img').style.visibility = 'hidden' } })).catch(() => {})
+    }
   </script>
 </body>
 </html>

@@ -82,11 +82,11 @@ export default function ProjectDetail() {
       <section className="section-light py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-bold text-[#0b1324]">The Business Problem</h2>
+            <h2 className="text-xl font-bold text-[#0b1240]">The Business Problem</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{project.problem}</p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-[#0b1324]">The Proposed Solution</h2>
+            <h2 className="text-xl font-bold text-[#0b1240]">The Proposed Solution</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{project.solution}</p>
           </div>
         </Container>

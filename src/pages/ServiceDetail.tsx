@@ -77,7 +77,7 @@ export default function ServiceDetail() {
       <section className="section-light py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-bold text-[#0b1324]">Business Problems We Address</h2>
+            <h2 className="text-xl font-bold text-[#0b1240]">Business Problems We Address</h2>
             <ul className="mt-5 space-y-4">
               {service.problems.map((p) => (
                 <li key={p} className="flex gap-3 text-sm leading-relaxed text-slate-600">
@@ -88,7 +88,7 @@ export default function ServiceDetail() {
             </ul>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-[#0b1324]">How We Solve It</h2>
+            <h2 className="text-xl font-bold text-[#0b1240]">How We Solve It</h2>
             <ul className="mt-5 space-y-4">
               {service.solutions.map((s) => (
                 <li key={s} className="flex gap-3 text-sm leading-relaxed text-slate-600">

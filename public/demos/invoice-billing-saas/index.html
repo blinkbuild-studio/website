@@ -7,48 +7,66 @@
   <link rel="icon" type="image/png" href="../../favicon-32.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
-    .demo-bar { background: #0f172a; color: #e2e8f0; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f3f6fe; color: #0b1240; line-height: 1.5; }
+    .demo-bar { background: #0b1240; color: #d9e0f4; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #9dbafa; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #d9e0f4; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
     .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-tab { border: 1px solid transparent; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; }
-    .nav-tab.active { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .nav-tab { border: 1px solid transparent; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #4a5278; cursor: pointer; }
+    .nav-tab.active { background: #edf2fe; color: #0e3bab; border-color: #bccffb; }
     .wrap { max-width: 1200px; margin: 0 auto; padding: 26px 20px 64px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; }
-    .kpi-l { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi { background: #fff; border: 1px solid #d9e0f4; border-radius: 16px; padding: 18px 20px; }
+    .kpi-l { font-size: 12px; font-weight: 800; color: #4a5278;  }
     .kpi-v { font-size: 27px; font-weight: 900; margin-top: 6px; }
-    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px; }
+    .panel { background: #fff; border: 1px solid #d9e0f4; border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px; }
     .grid2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
     @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
     .btn { border: none; border-radius: 10px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .btn-primary { background: #2563eb; color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
+    .btn-primary { background: #124bd6; color: #fff; }
+    .btn-primary:hover { background: #0e3bab; }
+    .btn-soft { background: #e9eefc; color: #0b1240; border: 1px solid #d9e0f4; }
     .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    input, select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; background: #fff; color: #0f172a; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 10px 0 4px; }
-    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; cursor: pointer; display: inline-block; }
+    input, select { border: 1px solid #b9c5ec; border-radius: 10px; padding: 9px 12px; font-size: 14px; background: #fff; color: #0b1240; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #4a5278; margin: 10px 0 4px; }
+    .badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; cursor: pointer; display: inline-block; }
     .paid { background: #dcfce7; color: #15803d; }
     .pending { background: #fef3c7; color: #b45309; }
     .overdue { background: #fee2e2; color: #b91c1c; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th { text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; padding: 10px; border-bottom: 1px solid #e2e8f0; }
-    td { padding: 13px 10px; border-bottom: 1px solid #f1f5f9; }
+    th { text-align: left; font-size: 12px; font-weight: 800; text-transform: uppercase; color: #4a5278; padding: 10px; border-bottom: 1px solid #d9e0f4; }
+    td { padding: 13px 10px; border-bottom: 1px solid #e9eefc; }
     .line-item { display: grid; grid-template-columns: 2fr 0.7fr 1fr auto; gap: 8px; margin-bottom: 8px; }
-    .preview { border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; background: #ffffff; }
-    .muted { color: #64748b; font-size: 13px; }
+    .preview { border: 2px solid #d9e0f4; border-radius: 16px; padding: 24px; background: #ffffff; }
+    .muted { color: #4a5278; font-size: 13px; }
     @media print { .demo-bar, header, .kpis, .no-print { display: none !important; } .wrap { padding: 0; } }
+
+    @font-face { font-family: 'Red Hat Display'; src: url('../../fonts/display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: 'Red Hat Text'; src: url('../../fonts/text.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+    body { font-family: 'Red Hat Text', system-ui, sans-serif; }
+    h1, h2, h3, .brand, .logo { font-family: 'Red Hat Display', system-ui, sans-serif; letter-spacing: -0.02em; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid #5d14b8; outline-offset: 2px; }
+    .bb-hero { background: #0b1240; color: #fff; border-radius: 28px; margin-bottom: 26px; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; overflow: hidden; }
+    .bb-hero.light { background: #e4ebfd; color: #0b1240; }
+    .bb-copy { padding: 40px 0 40px 40px; }
+    .bb-hero h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+    .bb-hero p { margin-top: 14px; font-size: 17px; max-width: 480px; opacity: 0.8; }
+    .bb-perk { display: inline-block; margin-top: 20px; font-weight: 700; font-size: 15px; background: #fff; color: #0b1240; border-radius: 99px; padding: 10px 18px; }
+    .bb-stage { position: relative; height: 250px; }
+    .bb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 760px) { .bb-hero { grid-template-columns: 1fr; } .bb-copy { padding: 28px 24px 0; } .bb-stage { height: 270px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @media print { .bb-hero { display: none !important; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Advanced Interactive Concept Demo by <strong>blinkbuild.studio</strong> — Multi-Item GST Invoicing &amp; Tax Ledger</span>
+    <span>Interactive demo by <strong>blinkbuild.studio</strong> — Multi-Item GST Invoicing &amp; Tax Ledger</span>
     <a href="https://blinkbuild-studio.github.io/website/portfolio/invoice-billing-saas/">← Back to blinkbuild.studio</a> <a href="mailto:bigcreater65@gmail.com">bigcreater65@gmail.com</a>
   </div>
   <header>
-    <div style="font-size:20px;font-weight:900;"><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild.studio</div>
+    <div style="font-size:20px;font-weight:900;"><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild<span style="color:#5d14b8">.studio</span></div>
     <nav class="nav-tabs" id="navTabs"></nav>
     <div style="display:flex;gap:8px;">
       <button class="btn btn-soft" onclick="exportCSV()">Export Ledger CSV</button>
@@ -57,6 +75,14 @@
   </header>
 
   <main class="wrap">
+    <section class="bb-hero light">
+      <div class="bb-copy">
+        <h1>GST invoices, done in a minute.</h1>
+        <p>Create an invoice, split the tax and track who still has to pay.</p>
+      </div>
+      <div class="bb-stage" data-object="billing"><img src="../../images/3d/billing.webp" alt="" width="800" height="720" /></div>
+    </section>
+
     <section class="kpis" id="kpis"></section>
     <div id="viewRoot"></div>
   </main>
@@ -164,9 +190,9 @@
 
       document.getElementById('kpis').innerHTML = `
         <div class="kpi"><div class="kpi-l">Collected Revenue</div><div class="kpi-v" style="color:#16a34a;">₹${paid.toLocaleString('en-IN')}</div></div>
-        <div class="kpi"><div class="kpi-l">Pending Receivables</div><div class="kpi-v" style="color:#d97706;">₹${pend.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Pending Receivables</div><div class="kpi-v" style="color:#124bd6;">₹${pend.toLocaleString('en-IN')}</div></div>
         <div class="kpi"><div class="kpi-l">Overdue Amount</div><div class="kpi-v" style="color:#dc2626;">₹${over.toLocaleString('en-IN')}</div></div>
-        <div class="kpi"><div class="kpi-l">Total GST Output</div><div class="kpi-v" style="color:#2563eb;">₹${gstTotal.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Total GST Output</div><div class="kpi-v" style="color:#124bd6;">₹${gstTotal.toLocaleString('en-IN')}</div></div>
       `;
 
       const root = document.getElementById('viewRoot');
@@ -238,7 +264,7 @@
             </div>
 
             <div class="preview" id="invPreview">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:14px;margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0b1240;padding-bottom:14px;margin-bottom:16px;">
                 <div><div style="font-size:20px;font-weight:900;">TAX INVOICE</div><div class="muted">Issued by blinkbuild.studio · Jaipur</div></div>
                 <div style="text-align:right;font-size:13px;"><strong>INV-2026-${101 + invoices.length}</strong><div class="muted">Due: ${draft.due}</div></div>
               </div>
@@ -256,8 +282,8 @@
                   ? `<div style="display:flex;justify-content:space-between;"><span>CGST (${draft.gstRate/2}%)</span><span>₹${Math.round(c.tax/2).toLocaleString('en-IN')}</span></div>
                      <div style="display:flex;justify-content:space-between;"><span>SGST (${draft.gstRate/2}%)</span><span>₹${(c.tax - Math.round(c.tax/2)).toLocaleString('en-IN')}</span></div>`
                   : `<div style="display:flex;justify-content:space-between;"><span>IGST (${draft.gstRate}%)</span><span>₹${c.tax.toLocaleString('en-IN')}</span></div>`}
-                <div style="display:flex;justify-content:space-between;border-top:2px solid #0f172a;padding-top:8px;margin-top:6px;font-size:18px;">
-                  <strong>Grand Total</strong><strong style="color:#2563eb;">₹${c.total.toLocaleString('en-IN')}</strong>
+                <div style="display:flex;justify-content:space-between;border-top:2px solid #0b1240;padding-top:8px;margin-top:6px;font-size:18px;">
+                  <strong>Grand Total</strong><strong style="color:#124bd6;">₹${c.total.toLocaleString('en-IN')}</strong>
                 </div>
               </div>
             </div>
@@ -283,6 +309,13 @@
     }
     function renderPreviewOnly() { render(); }
     render();
+  </script>
+  <script type="module">
+    // Swap the still picture for the live 3D object once it is ready.
+    const stage = document.querySelector('.bb-stage')
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('../brand3d.js').then(({ mount }) => mount(stage, stage.dataset.object, { onReady: () => { stage.querySelector('img').style.visibility = 'hidden' } })).catch(() => {})
+    }
   </script>
 </body>
 </html>

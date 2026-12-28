@@ -10,7 +10,7 @@ describe('ui primitives without dark prop', () => {
         <Button>Click</Button>
       </MemoryRouter>
     )
-    expect(container.querySelector('button')?.className).toContain('bg-gradient-to-r')
+    expect(container.querySelector('button')?.className).toContain('bg-[var(--color-blue)]')
     expect(container.querySelector('button')?.className).not.toContain('--color-bg-dark')
   })
 
@@ -26,7 +26,7 @@ describe('ui primitives without dark prop', () => {
 
   it('Eyebrow renders existing light classes', () => {
     const { container } = render(<Eyebrow>x</Eyebrow>)
-    expect(container.firstChild).toHaveClass('text-blue-600')
+    expect(container.firstChild).toHaveClass('text-[var(--color-cyan)]')
   })
 
   it('SectionHeading renders existing light classes', () => {

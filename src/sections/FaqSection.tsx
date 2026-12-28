@@ -3,8 +3,8 @@ import { Accordion } from '../components/Accordion'
 
 export function FaqSection({
   faqs,
-  eyebrow = 'FAQ',
-  title = 'Frequently Asked Questions',
+  eyebrow,
+  title = 'Questions people ask us',
 }: {
   faqs: { q: string; a: string }[]
   eyebrow?: string

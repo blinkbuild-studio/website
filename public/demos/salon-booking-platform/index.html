@@ -7,64 +7,89 @@
   <link rel="icon" type="image/png" href="../../favicon-32.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #faf9f7; color: #1c1917; line-height: 1.5; }
-    .demo-bar { background: #1c1917; color: #f5f5f4; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .demo-bar a { color: #fbbf24; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #e7e5e4; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f3f6fe; color: #0b1240; line-height: 1.5; }
+    .demo-bar { background: #0b1240; color: #e9eefc; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #9dbafa; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #d9e0f4; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
     .brand { font-size: 20px; font-weight: 800; letter-spacing: 1.5px; }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 28px; align-items: start; }
     @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
     h1 { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
-    .sub { color: #57534e; margin-top: 8px; font-size: 15px; }
+    .sub { color: #4a5278; margin-top: 8px; font-size: 15px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
-    .tab { border: 1px solid #d6d3d1; background: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .tab.active { background: #1c1917; color: #fff; border-color: #1c1917; }
-    .svc-card { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: 0.15s; }
-    .svc-card.in-cart { border-color: #d97706; background: #fffbeb; }
+    .tab { border: 1px solid #b9c5ec; background: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tab.active { background: #0b1240; color: #fff; border-color: #0b1240; }
+    .svc-card { background: #fff; border: 1.5px solid #d9e0f4; border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: 0.15s; }
+    .svc-card.in-cart { border-color: #124bd6; background: #edf2fe; }
     .btn { border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .btn-dark { background: #1c1917; color: #fff; }
-    .btn-dark:hover { background: #d97706; }
-    .btn-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .btn-soft { background: #f5f5f4; color: #1c1917; border: 1px solid #e7e5e4; }
+    .btn-dark { background: #0b1240; color: #fff; }
+    .btn-dark:hover { background: #124bd6; }
+    .btn-amber { background: #e4ebfd; color: #0e3bab; border: 1px solid #fcd34d; }
+    .btn-soft { background: #e9eefc; color: #0b1240; border: 1px solid #d9e0f4; }
     .stylist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 26px; }
     @media (max-width: 640px) { .stylist-grid { grid-template-columns: 1fr; } }
-    .stylist { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 14px; padding: 14px; cursor: pointer; }
-    .stylist.active { border-color: #d97706; background: #fffbeb; }
-    .booking { background: #fff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(28,25,23,0.06); position: sticky; top: 82px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; color: #44403c; text-transform: uppercase; letter-spacing: 0.5px; }
-    input { width: 100%; padding: 10px 13px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 14px; }
+    .stylist { background: #fff; border: 1.5px solid #d9e0f4; border-radius: 14px; padding: 14px; cursor: pointer; }
+    .stylist.active { border-color: #124bd6; background: #edf2fe; }
+    .booking { background: #fff; border: 1px solid #d9e0f4; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(28,25,23,0.06); position: sticky; top: 82px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; color: #333b63;  }
+    input { width: 100%; padding: 10px 13px; border: 1px solid #b9c5ec; border-radius: 10px; font-size: 14px; }
     .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .slot { border: 1px solid #d6d3d1; background: #fff; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .slot.active { background: #d97706; color: #fff; border-color: #d97706; }
+    .slot { border: 1px solid #b9c5ec; background: #fff; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .slot.active { background: #124bd6; color: #fff; border-color: #124bd6; }
     .promo-row { display: flex; gap: 8px; margin-top: 12px; }
-    .summary-box { background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; }
+    .summary-box { background: #f3f6fe; border: 1px solid #d9e0f4; border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; }
     .summary-line { display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .appt-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 14px 16px; margin-top: 10px; font-size: 13px; }
-    .muted { color: #78716c; font-size: 13px; }
+    .appt-card { background: #fff; border: 1px solid #d9e0f4; border-radius: 14px; padding: 14px 16px; margin-top: 10px; font-size: 13px; }
+    .muted { color: #4a5278; font-size: 13px; }
+
+    @font-face { font-family: 'Red Hat Display'; src: url('../../fonts/display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: 'Red Hat Text'; src: url('../../fonts/text.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+    body { font-family: 'Red Hat Text', system-ui, sans-serif; }
+    h1, h2, h3, .brand, .logo { font-family: 'Red Hat Display', system-ui, sans-serif; letter-spacing: -0.02em; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 3px solid #5d14b8; outline-offset: 2px; }
+    .bb-hero { background: #0b1240; color: #fff; border-radius: 28px; margin-bottom: 26px; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; overflow: hidden; }
+    .bb-hero.light { background: #e4ebfd; color: #0b1240; }
+    .bb-copy { padding: 40px 0 40px 40px; }
+    .bb-hero h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+    .bb-hero p { margin-top: 14px; font-size: 17px; max-width: 480px; opacity: 0.8; }
+    .bb-perk { display: inline-block; margin-top: 20px; font-weight: 700; font-size: 15px; background: #fff; color: #0b1240; border-radius: 99px; padding: 10px 18px; }
+    .bb-stage { position: relative; height: 330px; }
+    .bb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 760px) { .bb-hero { grid-template-columns: 1fr; } .bb-copy { padding: 28px 24px 0; } .bb-stage { height: 270px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @media print { .bb-hero { display: none !important; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Advanced Interactive Concept Demo by <strong>blinkbuild.studio</strong> — Multi-Service Salon Booking &amp; Loyalty</span>
+    <span>Interactive demo by <strong>blinkbuild.studio</strong> — Multi-Service Salon Booking &amp; Loyalty</span>
     <a href="https://blinkbuild-studio.github.io/website/portfolio/salon-booking-platform/">← Back to blinkbuild.studio</a> <a href="mailto:bigcreater65@gmail.com">bigcreater65@gmail.com</a>
   </div>
   <header>
-    <div class="brand" style="letter-spacing:0"><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild.studio</div>
+    <div class="brand" style="letter-spacing:0"><img src="../../logo-512.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;background:#fff;vertical-align:middle;margin-right:8px;" />blinkbuild<span style="color:#5d14b8">.studio</span></div>
     <div style="display:flex;gap:10px;align-items:center;">
       <span class="muted">Use promo <strong>WELCOME15</strong> or <strong>GLOW500</strong></span>
       <button class="btn btn-amber" onclick="toggleMyBookings()">My Bookings (<span id="bkCount">0</span>)</button>
     </div>
   </header>
 
+  <div style="max-width:1180px;margin:0 auto;padding:26px 20px 0;">
+    <section class="bb-hero light">
+      <div class="bb-copy">
+        <h1>Your salon day, your way.</h1>
+        <p>Pick a specialist, combine hair, skin and spa treatments, and book the slot that suits you.</p>
+      </div>
+      <div class="bb-stage" data-object="salon"><img src="../../images/3d/salon.webp" alt="" width="800" height="720" /></div>
+    </section>
+  </div>
   <main class="wrap">
     <section>
-      <h1>Build Your Custom Salon Session &amp; Book Instantly.</h1>
-      <p class="sub">Combine multiple hair, skin &amp; spa treatments, pick your specialist, apply promo codes, and manage appointments anytime.</p>
 
-      <h2 style="font-size:15px;font-weight:800;margin-top:24px;text-transform:uppercase;letter-spacing:0.7px;color:#78716c;">1. Choose Specialist</h2>
+      <h2 style="font-size:15px;font-weight:800;margin-top:24px;color:#4a5278;">1. Choose Specialist</h2>
       <div class="stylist-grid" id="stylistGrid"></div>
 
-      <h2 style="font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.7px;color:#78716c;">2. Add Treatments (Multi-Select Combo)</h2>
+      <h2 style="font-size:15px;font-weight:800;color:#4a5278;">2. Add Treatments (Multi-Select Combo)</h2>
       <div class="tabs" id="tabs"></div>
       <div id="services"></div>
 
@@ -200,7 +225,7 @@
         <div class="stylist ${s.id === selectedSpec ? 'active' : ''}" onclick="selectedSpec='${s.id}';render()">
           <div style="font-weight:800;font-size:15px;">${s.name}</div>
           <div class="muted">${s.role}</div>
-          <div style="margin-top:6px;font-size:12px;font-weight:700;color:#b45309;">${s.rating} · ${s.exp}</div>
+          <div style="margin-top:6px;font-size:12px;font-weight:700;color:#124bd6;">${s.rating} · ${s.exp}</div>
         </div>`).join('');
 
       document.getElementById('tabs').innerHTML = ['All','Hair','Skin','Spa','Bridal'].map(c =>
@@ -217,7 +242,7 @@
               <div class="muted">${s.cat} · ${s.dur} mins</div>
             </div>
             <div style="display:flex;align-items:center;gap:14px;">
-              <strong style="font-size:17px;color:#b45309;">₹${s.price.toLocaleString('en-IN')}</strong>
+              <strong style="font-size:17px;color:#124bd6;">₹${s.price.toLocaleString('en-IN')}</strong>
               <button class="btn ${added ? 'btn-amber' : 'btn-dark'}" onclick="toggleService(${s.id})">${added ? '✓ Added' : '+ Add'}</button>
             </div>
           </div>`;
@@ -226,13 +251,13 @@
       const { items, sub, dur, disc, total } = calcTotals();
       document.getElementById('cartItems').innerHTML = items.length === 0
         ? '<p class="muted">No treatments selected yet.</p>'
-        : items.map(i => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f4;font-size:13px;"><span>${i.name} (${i.dur}m)</span><strong>₹${i.price.toLocaleString('en-IN')}</strong></div>`).join('');
+        : items.map(i => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e9eefc;font-size:13px;"><span>${i.name} (${i.dur}m)</span><strong>₹${i.price.toLocaleString('en-IN')}</strong></div>`).join('');
 
       document.getElementById('summaryBox').innerHTML = `
         <div class="summary-line"><span>Total Duration</span><strong>${dur} mins</strong></div>
         <div class="summary-line"><span>Subtotal</span><strong>₹${sub.toLocaleString('en-IN')}</strong></div>
         ${disc > 0 ? `<div class="summary-line" style="color:#15803d;"><span>Promo (${appliedPromo})</span><strong>−₹${disc.toLocaleString('en-IN')}</strong></div>` : ''}
-        <div class="summary-line" style="border-top:1px solid #e7e5e4;padding-top:8px;margin-top:6px;font-size:16px;"><span>Payable at Studio</span><strong style="color:#b45309;">₹${total.toLocaleString('en-IN')}</strong></div>
+        <div class="summary-line" style="border-top:1px solid #d9e0f4;padding-top:8px;margin-top:6px;font-size:16px;"><span>Payable at Studio</span><strong style="color:#124bd6;">₹${total.toLocaleString('en-IN')}</strong></div>
       `;
 
       document.getElementById('slots').innerHTML = times.map(t =>
@@ -255,6 +280,13 @@
           </div>`).join('');
     }
     render();
+  </script>
+  <script type="module">
+    // Swap the still picture for the live 3D object once it is ready.
+    const stage = document.querySelector('.bb-stage')
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('../brand3d.js').then(({ mount }) => mount(stage, stage.dataset.object, { onReady: () => { stage.querySelector('img').style.visibility = 'hidden' } })).catch(() => {})
+    }
   </script>
 </body>
 </html>

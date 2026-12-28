@@ -10,13 +10,13 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   if (dark) {
     return (
-      <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[var(--color-cyan-dark)] uppercase">
+      <p className="mb-3 text-base font-semibold text-[var(--color-cyan-dark)]">
         {children}
       </p>
     )
   }
   return (
-    <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-blue-600 uppercase">
+    <p className="mb-3 text-base font-semibold text-[var(--color-cyan)]">
       {children}
     </p>
   )
@@ -35,20 +35,12 @@ type ButtonProps = {
 }
 
 const buttonStyles = {
-  primary:
-    'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30 hover:-translate-y-0.5',
-  secondary:
-    'border border-slate-300 bg-white text-slate-900 shadow-xs hover:border-blue-400 hover:bg-slate-50 hover:-translate-y-0.5',
-  ghost: 'text-slate-700 hover:text-slate-950',
+  primary: 'bg-[var(--color-blue)] text-white hover:bg-[var(--color-cyan)]',
+  secondary: 'border border-[#b9c5ec] bg-white text-[var(--color-ink)] hover:border-[var(--color-blue)] hover:text-[var(--color-blue)]',
+  ghost: 'text-slate-700 hover:text-[var(--color-blue)]',
 }
 
-const buttonStylesDark = {
-  primary:
-    'bg-gradient-to-r from-[var(--color-blue-dark)] to-[var(--color-cyan-dark)] text-[var(--color-ink-dark)] shadow-lg shadow-[var(--color-blue-dark)]/20 hover:shadow-[var(--color-cyan-dark)]/30 hover:-translate-y-0.5',
-  secondary:
-    'border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] text-[var(--color-ink-dark)] shadow-xs hover:border-[var(--color-blue-dark)] hover:bg-[var(--color-bg-secondary-dark)] hover:-translate-y-0.5',
-  ghost: 'text-[var(--color-muted-dark)] hover:text-[var(--color-ink-dark)]',
-}
+const buttonStylesDark = buttonStyles
 
 export function Button({
   children,
@@ -144,7 +136,7 @@ export function SectionHeading({
     return (
       <div className={`${align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-12`}>
         {eyebrow && <Eyebrow dark>{eyebrow}</Eyebrow>}
-        <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-ink-dark)]">{title}</h2>
+        <h2 className="text-3xl sm:text-[2.75rem] sm:leading-[1.1] font-extrabold tracking-[-0.03em] text-[var(--color-ink-dark)]">{title}</h2>
         {description && (
           <p className="mt-4 text-base sm:text-lg text-[var(--color-muted-dark)]">{description}</p>
         )}
@@ -154,7 +146,7 @@ export function SectionHeading({
   return (
     <div className={`${align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-12`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">{title}</h2>
+      <h2 className="text-3xl sm:text-[2.75rem] sm:leading-[1.1] font-extrabold tracking-[-0.03em] text-slate-900">{title}</h2>
       {description && (
         <p className="mt-4 text-base sm:text-lg text-[var(--color-muted)]">{description}</p>
       )}

@@ -18,7 +18,7 @@ export function MouseEffectCard({ children, className }: MouseEffectCardProps) {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
-  const background = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(59, 108, 255, 0.18), transparent 70%)`
+  const background = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(18, 75, 214, 0.08), transparent 70%)`
 
   function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (shouldReduceMotion) return
